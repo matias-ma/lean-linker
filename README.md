@@ -81,21 +81,17 @@ Save the following as `profiles/mine/readings.tex`. Each section starts with `%%
 
 ```tex
 %% main
-There are a real number \(C\) and a natural number \(N_0\) such
-that the following holds for every \(N\ge N_0\) and every pair
-of natural numbers \(h,d\).
-
-Assume \(\texttt{HadamardOrder}(h)\), \(N=h2^d\) and \(h\le 2^d\).
-The first hypothesis says that \(h\) is positive and a Hadamard
-matrix of order \(h\) exists. Then
+There exist \(C:\mathbb R\) and \(N_0:\mathbb N\) such that for every
+\(N\ge N_0\) and all \(h,d:\mathbb N\),
+if \(\texttt{HadamardOrder}(h)\), \(N=h\cdot 2^d\)
+and \(h\le 2^d\), then
 \[
-  N^{\log_2(N)/4096-C\log(\log N)}\le\texttt{Gamma}(N).
+(N:\mathbb R)^{\log_2 N\,/\,4096-C\cdot\log(\log N)}
+\le \texttt{Gamma}(N).
 \]
-Here \(\texttt{Gamma}(N)\) is the supremum of the growth factors
-of completely pivoted Hadamard matrices of order \(N\).
 ```
 
-Read the Lean statement from left to right. Check the order of “for every” and “there exists,” the hypotheses, and the endpoints of ranges. Here one threshold has to work for **all** eligible factorizations. Choosing a new threshold for each $h$ would change the claim.
+Follow the declaration from left to right. Keep the same quantifiers, hypotheses, index ranges and conclusion. Use just enough English to connect the formulas. For example, write `\texttt{HadamardOrder}(h)` and leave its definition in the definition entry.
 
 ### 4. Check the links and open the reader
 
@@ -129,11 +125,11 @@ match is uncertain, missing, weaker or stronger, flag the difference
 for me instead of silently treating the claims as equivalent.
 
 Write readings.tex using a %% name header for each linked result.
-Translate the Lean statement into plain English with KaTeX math.
-Follow Lean’s order of quantifiers, hypotheses and conclusions.
-Keep Lean’s index ranges, constants and names for key definitions.
-Explain how they correspond to the paper’s notation. Keep proof
-intuition separate from the statement.
+Transcribe the Lean statement into LaTeX using KaTeX syntax. Add only
+the words needed to make sentences. Preserve the order of quantifiers,
+hypotheses and conclusions, including exact bounds and index ranges.
+Keep named definitions as written, using \texttt{...} for their names.
+Leave out definitions, notation advice, proof ideas and commentary.
 
 Run python3 app.py --profile profiles/mine --check. Inspect each
 marker, source line and rendered reading. Add the printed source hashes
