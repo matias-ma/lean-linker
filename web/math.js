@@ -6,8 +6,8 @@ function typeset(tex, targets={}) {
   return '<div class="reading">'+pieces.map((part,i)=>{
     if(i%2===0) return escapeText(part).replace(/\n\s*\n/g,'<span class="paragraph"></span>').replace(/\n/g,' ');
     const display=part.startsWith('\\[');
-    const math=part.slice(2,-2).replace(/\\texttt\{([^{}]+)\}/g,(whole,word)=>{
-      const name=word.replace(/\\_/g,'_');
+    const math=part.slice(2,-2).replace(/\\(?:(?:texttt|operatorname|mathit)\{([^{}]+)\}|([A-Za-z]+)(?=\())/g,(whole,word,symbol)=>{
+      const name=(word||symbol).replace(/\\_/g,'_');
       const id=Object.hasOwn(targets,name)?targets[name]:'';
       if(!id||!/^[\p{L}\p{N}._'@]+$/u.test(id))return whole;
       return '\\htmlData{decl='+id+'}{'+whole+'}';

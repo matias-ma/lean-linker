@@ -81,17 +81,16 @@ Save the following as `profiles/mine/readings.tex`. Each section starts with `%%
 
 ```tex
 %% main
-There exist \(C:\mathbb R\) and \(N_0:\mathbb N\) such that for every
-\(N\ge N_0\) and all \(h,d:\mathbb N\),
-if \(\texttt{HadamardOrder}(h)\), \(N=h\cdot 2^d\)
+There exist \(C\in\mathbb R\) and \(N_0\in\mathbb N\) such that for every
+\(N\ge N_0\) and all \(h,d\in\mathbb N\),
+if \(\operatorname{HadamardOrder}(h)\), \(N=h\,2^d\)
 and \(h\le 2^d\), then
 \[
-(N:\mathbb R)^{\log_2 N\,/\,4096-C\cdot\log(\log N)}
-\le \texttt{Gamma}(N).
+N^{\frac{\log_2 N}{4096}-C\log(\log N)}\le\Gamma(N).
 \]
 ```
 
-Follow the declaration from left to right. Keep the same quantifiers, hypotheses, index ranges and conclusion. Use just enough English to connect the formulas. For example, write `\texttt{HadamardOrder}(h)` and leave its definition in the definition entry.
+Follow the declaration from left to right. Keep the same quantifiers, hypotheses, index ranges and conclusion. Use just enough English to connect the formulas. Write `C\in\mathbb R` when introducing a real variable. In a formula, just use `C`. Use `\operatorname{HadamardOrder}(h)` for a named predicate and leave its definition separate.
 
 ### 4. Check the links and open the reader
 
@@ -128,7 +127,10 @@ Write readings.tex using a %% name header for each linked result.
 Transcribe the Lean statement into LaTeX using KaTeX syntax. Add only
 the words needed to make sentences. Preserve the order of quantifiers,
 hypotheses and conclusions, including exact bounds and index ranges.
-Keep named definitions as written, using \texttt{...} for their names.
+Use standard mathematical notation. Write C \in \mathbb{R} for a real
+variable and just N for N cast to the reals. Omit Lean type annotations,
+coercions and namespace prefixes. Write named predicates with
+\operatorname{...}. Use conventional symbols such as \Gamma and \psi.
 Leave out definitions, notation advice, proof ideas and commentary.
 
 Run python3 app.py --profile profiles/mine --check. Inspect each

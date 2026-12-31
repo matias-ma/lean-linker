@@ -19,7 +19,22 @@ HEAD = re.compile(
 MATH_COMMENT = re.compile(
     r"/-\s*linker:latex\s*\n((?:(?!-/).)*)-/\s*(?:/--(?:(?!-/).)*-/\s*)?\Z", re.S
 )
-REF = re.compile(r"\\texttt\{([^{}]+)\}")
+REF = re.compile(r"\\(?:(?:texttt|operatorname|mathit)\{([^{}]+)\}|([A-Za-z]+)(?=\())")
+
+
+def short_operators(text, targets):
+    """Shorten names only after linking, and keep distinct operators distinct."""
+    labels = {label for label, _ in REF.findall(text) if label}
+    counts = Counter(label.rsplit(".", 1)[-1] for label in labels)
+    for label in labels:
+        short = label.rsplit(".", 1)[-1]
+        if label == short or counts[short] > 1:
+            continue
+        text = text.replace(r"\operatorname{" + label + "}", r"\operatorname{" + short + "}")
+        key = label.replace(r"\_", "_")
+        if key in targets:
+            targets[short.replace(r"\_", "_")] = targets.pop(key)
+    return text
 
 
 def annotation(before):
@@ -168,8 +183,10 @@ def declarations(rows):
             return n if counts[n] == 1 else n + "@" + Path(path).stem
 
         dep = set(filter(None, (resolve(r) for r in refs)))
-        words = [t.replace(r"\_", "_") for t in REF.findall(text)]
+        words = [(label or symbol).replace(r"\_", "_") for label, symbol in REF.findall(text)]
         targets = {t: resolve(t) for t in words if resolve(t) and resolve(t) != key}
+        if not custom:
+            text = short_operators(text, targets)
 
         dep.discard(key)
         result[key] = dict(

@@ -33,7 +33,7 @@ SYMBOLS = {
     "∅": r"\varnothing",
     "⊆": r"\subseteq",
     "≃": r"\simeq",
-    "•": r"\bullet",
+    "•": r"\cdot",
     "⬝ᵥ": r"\cdot",
     "∪": r"\cup",
     "∘": r"\circ",
@@ -53,7 +53,7 @@ SYMBOLS = {
     "⟨": r"\langle",
     "⟩": r"\rangle",
     "=>": r"\mapsto",
-    ":=": r"\mathrel{:=}",
+    ":=": "=",
     "⁻¹": r"^{-1}",
     "ᶜ": r"^{\mathrm{c}}",
     "ˣ": r"^{\times}",
@@ -64,11 +64,22 @@ SYMBOLS = {
     "{": r"\{",
     "}": r"\}",
     "Type": r"\mathrm{Type}",
-    "Prop": r"\mathrm{Prop}",
+    "Prop": r"\{\text{true},\text{false}\}",
+    "Bool": r"\{0,1\}",
+    "true": "1",
+    "false": "0",
     "if": r"\text{if}",
     "then": r"\text{then}",
     "else": r"\text{else}",
     "let": r"\text{let}",
+    "Equiv.Perm": r"\operatorname{Sym}",
+    "Set": r"\mathcal{P}",
+    "Finset": r"\mathcal{P}_{\mathrm{fin}}",
+    "Subtype.val": r"\iota",
+    "Function.Injective": r"\operatorname{injective}",
+    "Matrix.trace": r"\operatorname{tr}",
+    "finProdFinEquiv": r"\operatorname{index}_{\times}",
+    "finSumFinEquiv": r"\operatorname{index}_{+}",
     "Real.log": r"\log",
     "Real.exp": r"\exp",
     "Real.sqrt": r"\sqrt",
@@ -99,7 +110,7 @@ def join(items, sep=" "):
 
 
 def tex_name(name):
-    return "\\texttt{" + name.replace("_", r"\_").translate(SUB) + "}"
+    return "\\operatorname{" + name.replace("_", r"\_").translate(SUB) + "}"
 
 
 def inline(s):
@@ -130,15 +141,47 @@ class Formula:
             return s.replace("&", r"\&")
         return tex_name(s) if s.isascii() else "".join(self.atom(t) for t in s)
 
+    def variables(self, names, domain):
+        """Keep domains on quantified variables, never on uses of those variables."""
+        if not domain:
+            return names
+        if kind(domain) == "type":
+            return names + r"\text{ a set}"
+        if kind(domain) in ("arrow", "Function.«term_↪_»", "«term_≃_»", "«term_≃ₗᵢ[_]_»", "«term_→ₗ[_]_»"):
+            return names + r" \colon " + self.math(domain)
+        return names + r" \in " + self.math(domain)
+
     def binding(self, x):
         if kind(x) in ("explicitBinder", "implicitBinder", "strictImplicitBinder"):
-            return join(map(self.math, x[2][1:]), ", ") + self.math(x[3])
+            domain = x[3][2] if len(x[3]) > 2 else None
+            return self.variables(join(map(self.math, x[2][1:]), ", "), domain)
         if kind(x) == "typeAscription":
             ids = x[2]
             terms = [ids[1], *ids[2][1:]] if kind(ids) == "app" else [ids]
-            return join(map(self.math, terms), ", ") + ": " + self.math(x[4])
+            return self.variables(join(map(self.math, terms), ", "), x[4][1])
         if kind(x) == "instBinder":
-            return "[" + self.math(x[3]) + "]"
+            constraint = x[3]
+            if kind(constraint) == "app":
+                cls = constraint[1]
+                args = constraint[2][1:]
+                descriptions = {
+                    "Fintype": "finite",
+                    "DecidableEq": "with decidable equality",
+                    "Nonempty": "nonempty",
+                    "NormedAddCommGroup": "a normed abelian group",
+                    "InnerProductSpace": "an inner product space over",
+                    "NormedRing": "a normed ring",
+                    "Nontrivial": "nontrivial",
+                    "CompleteSpace": "complete",
+                    "NormOneClass": "with identity of norm one",
+                    "Invertible": "invertible",
+                }
+                if cls in descriptions:
+                    desc = self.math(args[-1]) + r"\text{ " + descriptions[cls] + "}"
+                    if cls == "InnerProductSpace":
+                        desc += " " + self.math(args[0])
+                    return desc
+            return self.math(constraint)
         return self.math(x)
 
     def math(self, x):
@@ -150,15 +193,27 @@ class Formula:
         f = self.math
         if k in ("explicitBinder", "implicitBinder", "instBinder", "strictImplicitBinder"):
             return "(" + self.binding(x) + ")"
-        if k == "typeAscription" and kind(x[2]) == "app":
-            return "(" + join(map(f, [x[2][1], *x[2][2][1:]]), ", ") + ":" + f(x[4]) + ")"
+        if k == "typeAscription":
+            # A type ascription in an expression is a cast, not a declaration.
+            value = f(x[2])
+            return "(" + value + ")" if isinstance(x[2], list) else value
+        if k == "Lean.bracketedExplicitBinders":
+            return self.variables(join(map(f, x[2][1:]), ", "), x[4])
         if k == "Lean.unbracketedExplicitBinders":
-            return join(map(f, x[1][1:]), ", ") + f(x[2])
+            return self.variables(join(map(f, x[1][1:]), ", "), x[2][2] if len(x[2]) > 2 else None)
+        if (
+            k in ("Batteries.ExtendedBinder.extBinder", "BigOperators.bigOpBinder")
+            and len(x) > 2
+            and len(x[2]) == 2
+            and kind(x[2][1]) == "group"
+            and x[2][1][1] == ":"
+        ):
+            return self.variables(f(x[1]), x[2][1][2])
         if k == "Lean.explicitBinders" and kind(x[1]) == "null":
             return join(map(f, x[1][1:]), ", ")
         if k in ("Nat.div", "Nat.div.paren"):
             d = x if k == "Nat.div" else x[2]
-            return r"\texttt{Nat.div}(" + f(d[1]) + ", " + f(d[3]) + ")"
+            return "(" + f(d[1]) + r" \mathbin{\mathrm{div}} " + f(d[3]) + ")"
         if k == "match":
             return r"\text{match }" + f(x[4]) + r"\text{ with }" + f(x[-1])
         if k == "matchAlts":
@@ -170,6 +225,31 @@ class Formula:
         if k == "app":
             fn = f(x[1])
             args = x[2][1:]
+            if x[1] in ("Fin.last", "Equiv.toEmbedding") and len(args) == 1:
+                return f(args[0])
+            if x[1] == "Fin.castAdd" and len(args) == 2:
+                return f(args[1])
+            if x[1] == "Fin.natAdd" and len(args) == 2:
+                return "(" + f(args[0]) + " + " + f(args[1]) + ")"
+            if x[1] == "Ring.inverse" and len(args) == 1:
+                return "{" + f(args[0]) + "}^{-1}"
+            if x[1] in ("Equiv.refl", "Function.Embedding.refl") and len(args) == 1:
+                return r"\mathrm{id}_{" + f(args[0]) + "}"
+            if x[1] == "Matrix" and len(args) == 3:
+                rows, cols, ring = args
+
+                def size(index):
+                    while kind(index) == "paren":
+                        index = index[2]
+                    if kind(index) == "app" and index[1] == "Fin":
+                        return f(index[2][1])
+                    return f(index)
+
+                return "{" + f(ring) + "}^{" + size(rows) + r"\times " + size(cols) + "}"
+            if x[1] in ("Fin", "Finset.range") and len(args) == 1:
+                return r"\{0,\ldots," + f(args[0]) + r"-1\}"
+            if x[1] in ("Fintype.card", "Finset.card") and len(args) == 1:
+                return r"\lvert " + f(args[0]) + r"\rvert"
             if x[1] == "Real.logb" and len(args) == 2:
                 return r"\log_{" + f(args[0]) + "}(" + f(args[1]) + ")"
             if x[1] == "Matrix.transpose" and len(args) == 1:
@@ -184,6 +264,10 @@ class Formula:
         if k in ("Matrix.«term_ᵀ»", "«term_⁻¹»", "«term_ᶜ»", "«term_ˣ»"):
             return "{" + f(x[1]) + "}" + f(x[2])
         if k == "proj":
+            if x[3] == "castSucc":
+                return f(x[1])
+            if x[3] == "card":
+                return r"\lvert " + f(x[1]) + r"\rvert"
             return (
                 f(x[1])
                 + "."
@@ -226,10 +310,15 @@ class Formula:
             )
         if k == "fun":
             return f(x[2])
+        if k == "basicFun":
+            return join(map(self.binding, x[1][1:]), ", ") + r" \mapsto " + f(x[-1])
         if k == "depArrow":
             return self.math(x[1]) + r"\to " + f(x[3])
         if k in ("type", "sort"):
             return f(x[1]) + ("_{" + f(x[2]) + "}" if f(x[2]) else "")
+        if k == "«term{_:_//_}»":
+            domain = x[3][2] if len(x[3]) > 2 else None
+            return r"\{" + self.variables(f(x[2]), domain) + r"\mid " + f(x[5]) + r"\}"
         if k == "Mathlib.Meta.setBuilder":
             return r"\{" + f(x[2]) + r"\mid " + f(x[4]) + r"\}"
         if k in ("termIfThenElse", "termDepIfThenElse"):
@@ -253,9 +342,10 @@ class Formula:
         k = kind(x)
         f = self.math
         if k == "forall":
-            binders = ", ".join(inline(self.binding(b)) for b in x[2][1:])
-            if f(x[3]):
-                binders += " of type " + inline(f(x[3]).lstrip(": "))
+            if len(x[3]) > 2:
+                binders = inline(self.variables(join(map(f, x[2][1:]), ", "), x[3][2]))
+            else:
+                binders = ", ".join(inline(self.binding(b)) for b in x[2][1:])
             return "for all " + binders + ", " + self.prose(x[-1])
         if k == "Filter.«term∀ᶠ_In_,_»" and x[4] == "Filter.atTop":
             return "for all sufficiently large " + inline(f(x[2])) + ", " + self.prose(x[-1])

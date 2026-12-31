@@ -8,6 +8,6 @@
   "source": "HadamardQuasipoly/Paper.lean",
   "index": "statements.json",
   "kinds": {"thm": "Theorem", "lem": "Lemma", "prop": "Proposition"},
-  "aliases": {"W2": "W₂", "W2_hadamard": "W₂_hadamard"},
+  "aliases": {"W2": "W₂", "W2_hadamard": "W₂_hadamard", "Parameters": "SU.Parameters"},
   "audit": "CheckProofs.lean"
 }

@@ -52,6 +52,21 @@ class HadamardTest(unittest.TestCase):
             self.assertEqual(digest, library.source_digest(item["code"]), key)
             self.assertEqual(item["tex"], tex)
 
+    def test_math_readings_use_standard_notation(self):
+        catalog = self.model["catalog"]
+        main = catalog["Paper.main"]
+        self.assertIn(r"C\in\mathbb R", main["tex"])
+        self.assertIn(r"N^{", main["tex"])
+        self.assertEqual(main["targets"]["Gamma"], "Paper.Gamma")
+        self.assertEqual(main["targets"]["HadamardOrder"], "HadamardOrder")
+        self.assertEqual(catalog["Paper.transfer"]["targets"]["psi"], "psi")
+        self.assertEqual(catalog["SU.act_axis"]["targets"]["axis"], "SU.axis")
+        self.assertIn(r"\operatorname{axis}", catalog["SU.act_axis"]["tex"])
+        for name, item in catalog.items():
+            self.assertNotRegex(item["tex"], r"\\operatorname\{[^{}]*\.", name)
+            for token in (":", r"\texttt", r"\text{proof}", "atTop", "castSucc", "Finset"):
+                self.assertNotIn(token, item["tex"], name)
+
     def test_module_replay_keeps_the_whole_proof(self):
         source = checks.selected_source("result-Paper.main")
         self.assertIn("namespace HadamardQuasipoly.Paper", source)

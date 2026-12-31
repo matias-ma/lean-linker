@@ -1,361 +1,354 @@
-% Each entry is a LaTeX fragment. Names in \texttt are links to Lean declarations.
+% Each entry is a LaTeX fragment. Named operators link to their declarations.
 %% Paper.main 89257f2047d0fc8a
-There exist \(C:\mathbb R\) and \(N_0:\mathbb N\) such that for every \(N\ge N_0\) and all \(h,d:\mathbb N\), if \(\texttt{HadamardOrder}(h)\), \(N=h\cdot 2^d\) and \(h\le 2^d\), then
+There exist \(C\in\mathbb R\) and \(N_0\in\mathbb N\) such that for every \(N\ge N_0\) and all \(h,d\in\mathbb N\), if \(\operatorname{HadamardOrder}(h)\), \(N=h\,2^d\) and \(h\le 2^d\), then
 \[
-(N:\mathbb R)^{\log_2 N\,/\,4096-C\cdot\log(\log N)}
-\le \texttt{Gamma}(N).
+N^{\frac{\log_2 N}{4096}-C\log(\log N)}\le\Gamma(N).
 \]
 
 %% Paper.transfer 356962e52759433f
-Let \(m,s,q,b:\mathbb N\) with \(0<m\). Let \(T:\texttt{Mat}\) satisfy \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\).
+Let \(m,s,q,b\in\mathbb N\) with \(0<m\). Let \(T\) be a matrix satisfying \(\operatorname{CP}(T,m)\) and \(\operatorname{SignMatrix}(T,m)\).
 
-Suppose \(\exists a:\mathbb N,\ s=2^a\), \(\exists a:\mathbb N,\ q=2^a\) and \(m\le q\). Let \(K:\texttt{Mat}\) satisfy \(\texttt{Had}(K,b)\). Assume \(sq^2\le b\) and
+Suppose \(s=2^a\) and \(q=2^c\) for some \(a,c\in\mathbb N\), and \(m\le q\). Let \(K\) satisfy \(\operatorname{Had}(K,b)\). Assume \(sq^2\le b\) and
 \[
-16m^2\,\texttt{psi}(T,m)^2\log(2\cdot(bsq^2))\le s.
+16m^2\psi(T,m)^2\log(2bsq^2)\le s.
 \]
 
-Let \(N:=bsq^2\) and \(\texttt{cut}:=(s-1)q^2\). Then there exists \(H:\texttt{Mat}\) such that \(\texttt{CP}(H,N)\), \(\texttt{Had}(H,N)\), \(\texttt{cut}+m\le N\),
+Let \(N=bsq^2\) and \(r=(s-1)q^2\). Then there exists a matrix \(H\) such that \(\operatorname{CP}(H,N)\), \(\operatorname{Had}(H,N)\), \(r+m\le N\),
 \[
 \begin{aligned}
-&\forall i<m,\ \forall j<m,\\
-&\quad \texttt{tail}(H,\texttt{cut},i,j)=s\,T(i,j),\\
-&\forall k<m,\\
-&\quad |\texttt{pivot}(H,\texttt{cut}+k)|=s\,|\texttt{pivot}(T,k)|,
+\operatorname{tail}(H,r,i,j)&=s\,T(i,j) &&(0\le i,j<m),\\
+|\operatorname{pivot}(H,r+k)|&=s\,|\operatorname{pivot}(T,k)| &&(0\le k<m),
 \end{aligned}
 \]
-and \(s\,\texttt{g}(T,m)\le\texttt{g}(H,N)\).
+and \(s\,\mathit{g}(T,m)\le\mathit{g}(H,N)\).
 
 %% Paper.compare_pivots 7dc337e5b1be3253
-Let \(m,N:\mathbb N\) with \(0<m\) and \(m\le N\). Let \(T,S:\texttt{Mat}\) with \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\). Let \(s,M:\mathbb R\) with \(0<s\), \(0<M\) and \(Mm\,\texttt{psi}(T,m)\le s\).
+Let \(m,N\in\mathbb N\) with \(0<m\) and \(m\le N\). Let \(T,S\) be matrices with \(\operatorname{CP}(T,m)\) and \(\operatorname{SignMatrix}(T,m)\). Let \(s,M\in\mathbb R\) with \(0<s\), \(0<M\) and \(Mm\,\psi(T,m)\le s\).
 
 Assume \(S(i,j)=s\,T(i,j)\) for all \(i<m\) and \(j<m\).
 
-For each \(j<N\), suppose either \(|S(i,j)|\le M\) for every \(i<m\), or there exists \(\xi:\texttt{Fin}(m)\to\mathbb R\) such that
+For each \(j<N\), suppose either \(|S(i,j)|\le M\) for every \(i<m\), or there exists \(\xi\in\mathbb R^m\) such that
 \[
-\sum_{a:\texttt{Fin}(m)}|\xi(a)|\le s
+\sum_{a=0}^{m-1}|\xi_a|\le s
 \quad\text{and}\quad
-\forall i<m,\ S(i,j)=\sum_{a:\texttt{Fin}(m)}T(i,a)\xi(a).
+\forall i<m,\ S(i,j)=\sum_{a=0}^{m-1}T(i,a)\xi_a.
 \]
 Assume also that for every \(i<N\) with \(m\le i\) and every \(j<N\), \(|S(i,j)|\le M\).
 
-Then \(\texttt{PrefixCP}(S,m,N)\) and, for every \(k<m\),
+Then \(\operatorname{PrefixCP}(S,m,N)\) and, for every \(k<m\),
 \[
-|\texttt{pivot}(S,k)|=s\,|\texttt{pivot}(T,k)|.
+|\operatorname{pivot}(S,k)|=s\,|\operatorname{pivot}(T,k)|.
 \]
 
 %% Paper.walsh_prefix 5875ec432ab782e1
-Let \(a,k,N:\mathbb N\) with \(k\le2^a\) and \(k\le N\). Let \(u,v:\mathbb N\to\mathbb R\) satisfy \(\texttt{IsSign}(u(i))\) for every \(i<2^a\) and \(\texttt{IsSign}(v(j))\) for every \(j<2^a\).
+Let \(a,k,N\in\mathbb N\) with \(k\le2^a\) and \(k\le N\). Let \(u,v\) be real sequences satisfying \(\operatorname{IsSign}(u(i))\) for every \(i<2^a\) and \(\operatorname{IsSign}(v(j))\) for every \(j<2^a\).
 
-Let \(X:\texttt{Mat}\). Assume \(|X(i,j)|\le1\) for all \(i,j<N\) and
+Let \(X\) be a matrix. Assume \(|X(i,j)|\le1\) for all \(i,j<N\) and
 \[
-X(i,j)=u(i)\,\texttt{sylvester}(a,i,j)\,v(j)
+X(i,j)=u(i)\,\operatorname{sylvester}(a,i,j)\,v(j)
 \]
 for all \(i,j<k\). For every \(j\) with \(k\le j<N\), assume
 \[
-\texttt{RestrictedColumn}\bigl(
-X,\texttt{signScale}(\texttt{sylvester}(a),u,v),k,2^a,j\bigr).
+\operatorname{RestrictedColumn}\bigl(
+X,\operatorname{signScale}(\operatorname{sylvester}(a),u,v),k,2^a,j\bigr).
 \]
 
-Then \(\texttt{PrefixCP}(X,k,N)\).
+Then \(\operatorname{PrefixCP}(X,k,N)\).
 
 %% Paper.sign_encoding 36020fe56538d222
-For all sufficiently large \(n:\mathbb N\) and every \(A:\texttt{Mat}\), suppose \(\texttt{CP}(A,n)\), \(\texttt{entryMax}(A,n)=1\) and \(\texttt{psi}(A,n)\le n\).
+For all sufficiently large \(n\in\mathbb N\) and every matrix \(A\), suppose \(\operatorname{CP}(A,n)\), \(\operatorname{entryMax}(A,n)=1\) and \(\psi(A,n)\le n\).
 
-Let \(\ell:=\lceil(\log_2 n)^2\rceil_{+}\) and \(m:=3(3\ell+1)n+1\). Then there exists \(T:\texttt{Mat}\) such that \(\texttt{CP}(T,m)\), \(\texttt{SignMatrix}(T,m)\),
+Let \(\ell=\lceil(\log_2 n)^2\rceil\) and \(m=3(3\ell+1)n+1\). Then there exists a matrix \(T\) such that \(\operatorname{CP}(T,m)\), \(\operatorname{SignMatrix}(T,m)\),
 \[
-\texttt{g}(A,n)\le\texttt{g}(T,m)
+\mathit{g}(A,n)\le\mathit{g}(T,m)
 \quad\text{and}\quad
-\texttt{psi}(T,m)\le(m:\mathbb R)^2.
+\psi(T,m)\le m^2.
 \]
 
 %% Paper.rounding b3fab748f039f834
-For all sufficiently large \(n:\mathbb N\) and every \(A:\texttt{Mat}\), suppose \(\texttt{CP}(A,n)\), \(\texttt{entryMax}(A,n)=1\) and \(\texttt{psi}(A,n)\le n\).
+For all sufficiently large \(n\in\mathbb N\) and every matrix \(A\), suppose \(\operatorname{CP}(A,n)\), \(\operatorname{entryMax}(A,n)=1\) and \(\psi(A,n)\le n\).
 
-Let \(\ell:=\lceil(\log_2 n)^2\rceil_{+}\). Then there exists \(C:\texttt{Mat}\) such that \(\texttt{CP}(C,n)\) holds and, for every \(i,j<n\),
+Let \(\ell=\lceil(\log_2 n)^2\rceil\). Then there exists a matrix \(C\) such that \(\operatorname{CP}(C,n)\) holds and, for every \(i,j<n\),
 \[
 -1<C(i,j)\le1
 \quad\text{and}\quad
-\exists z:\mathbb Z,\ C(i,j)=\frac{(z:\mathbb R)}{2^\ell},
+\exists z\in\mathbb Z,\ C(i,j)=\frac{z}{2^\ell},
 \]
 and \(C(0,0)=1\).
 
 For every \(k<n\),
 \[
-|\texttt{pivot}(A,k)|/2\le|\texttt{pivot}(C,k)|.
+|\operatorname{pivot}(A,k)|/2\le|\operatorname{pivot}(C,k)|.
 \]
 For every \(k\) with \(1\le k<n\),
 \[
-\|\texttt{leading}(C,k)^{-1}\|\le4\|\texttt{leading}(A,k)^{-1}\|.
+\|\operatorname{leading}(C,k)^{-1}\|\le4\|\operatorname{leading}(A,k)^{-1}\|.
 \]
 Also,
 \[
 \begin{aligned}
-\texttt{g}(A,n)/2&\le\texttt{g}(C,n),\\
-\texttt{psi}(C,n)&\le8\,\texttt{psi}(A,n),\\
-8\,\texttt{psi}(A,n)&\le8\,(n:\mathbb R).
+\mathit{g}(A,n)/2&\le\mathit{g}(C,n),\\
+\psi(C,n)&\le8\psi(A,n),\\
+8\psi(A,n)&\le8n.
 \end{aligned}
 \]
 
 %% Paper.binary ba18cbdf0bae927f
-Let \(C:\texttt{Mat}\), \(n,\ell:\mathbb N\) and \(d:\texttt{Expansion}(C,n,\ell)\). Assume \(0<n\), \(0<\ell\), \(\texttt{CP}(C,n)\) and \(C(0,0)=1\).
+Let \(C\) be a matrix, \(n,\ell\in\mathbb N\) and \(d\in\operatorname{Expansion}(C,n,\ell)\). Assume \(0<n\), \(0<\ell\), \(\operatorname{CP}(C,n)\) and \(C(0,0)=1\).
 
-Let \(D:=\texttt{Expansion.binaryMatrix}(d)\). Then \(\texttt{CP}(D,(3\ell+1)n)\),
+Let \(D=\operatorname{binaryMatrix}(d)\). Then \(\operatorname{CP}(D,(3\ell+1)n)\),
 \[
 \forall i<n,\ \forall j<n,\quad
-\texttt{tail}(D,3\ell n,i,j)=C(i,j),
+\operatorname{tail}(D,3\ell n,i,j)=C(i,j),
 \]
 and
 \[
-\texttt{psi}(D,(3\ell+1)n)\le13n\ell\,\texttt{psi}(C,n).
+\psi(D,(3\ell+1)n)\le13n\ell\,\psi(C,n).
 \]
 
 %% Paper.real_sources df4867b2ba2e7c55
-For all sufficiently large \(n_0:\mathbb N\), if \(\exists a:\mathbb N,\ n_0=2^a\), then there exists \(A:\mathbb N\to\texttt{Mat}\) such that the following hold.
+For all sufficiently large \(n_0\in\mathbb N\), if \(n_0=2^a\) for some \(a\in\mathbb N\), then there exists a sequence of matrices \((A(i))_{i\in\mathbb N}\) such that the following hold.
 
-For every \(i:\mathbb N\), let \(n:=4^i n_0\). Then \(\texttt{CP}(A(i),n)\), \(\texttt{entryMax}(A(i),n)=1\) and \(\texttt{psi}(A(i),n)\le n\).
+For every \(i\in\mathbb N\), let \(n=4^i n_0\). Then \(\operatorname{CP}(A(i),n)\), \(\operatorname{entryMax}(A(i),n)=1\) and \(\psi(A(i),n)\le n\).
 
-For all sufficiently large \(i:\mathbb N\), let \(n:=4^i n_0\). Then
+For all sufficiently large \(i\in\mathbb N\), let \(n=4^i n_0\). Then
 \[
-(n:\mathbb R)^{\frac{1}{16}\log_2 n-7\log(\log n)}
-\le\texttt{g}(A(i),n).
+n^{\frac{1}{16}\log_2 n-7\log(\log n)}
+\le\mathit{g}(A(i),n).
 \]
 
 %% Paper.entryMax 398ea25d70192c1e
-For \(A:\texttt{Mat}\) and \(n:\mathbb N\), define
+For a matrix \(A\) and \(n\in\mathbb N\), define
 \[
-\texttt{entryMax}(A,n):=
-\sup\{x:\mathbb R\mid \exists i,j:\texttt{Fin}(n),\ x=|A(i,j)|\}.
+\operatorname{entryMax}(A,n)=\sup\{|A(i,j)|\mid 0\le i,j<n\}.
 \]
 
 %% Paper.g 1b8688ee55b2fea3
-For \(A:\texttt{Mat}\) and \(n:\mathbb N\), define
+For a matrix \(A\) and \(n\in\mathbb N\), define
 \[
-\texttt{g}(A,n):=
-\frac{\sup\{x:\mathbb R\mid\exists k<n,\ x=|\texttt{pivot}(A,k)|\}}
-{\texttt{entryMax}(A,n)}.
+\mathit{g}(A,n)=
+\frac{\sup\{|\operatorname{pivot}(A,k)|\mid 0\le k<n\}}
+{\operatorname{entryMax}(A,n)}.
 \]
 
 %% Paper.Gamma 1a601bfd1f4ce28a
-For \(N:\mathbb N\), define
+For \(N\in\mathbb N\), define
 \[
-\begin{aligned}
-\texttt{Gamma}(N):=\sup\{x:\mathbb R\mid{}&
-\exists H,\ \texttt{CP}(H,N)\\
-&{}\land\texttt{Had}(H,N)\\
-&{}\land x=\texttt{g}(H,N)\}.
-\end{aligned}
+\Gamma(N)=\sup\{\mathit{g}(H,N)\mid \operatorname{CP}(H,N)\land\operatorname{Had}(H,N)\}.
 \]
 
 %% hadamard_growth a289afd51b6936b6
-There exist \(C\in\mathbb R\) and \(N_0\in\mathbb N\) such that for all \(N,h,d\in\mathbb N\) with \(N\ge N_0\), if \(\texttt{HadamardOrder}(h)\), \(N=h\,2^d\) and \(h\le 2^d\), then
+There exist \(C\in\mathbb R\) and \(N_0\in\mathbb N\) such that for all \(N,h,d\in\mathbb N\) with \(N\ge N_0\), if \(\operatorname{HadamardOrder}(h)\), \(N=h\,2^d\) and \(h\le 2^d\), then
 \[
-N^{\frac{1}{4096}\log_2 N-C\log(\log N)}\le\texttt{gammaHad}(N).
+N^{\frac{1}{4096}\log_2 N-C\log(\log N)}\le\operatorname{gammaHad}(N).
 \]
 
 %% transfer 448acc368e9543d7
-Let \(m,s,q,b\in\mathbb N\) and \(T,K:\texttt{Mat}\). Assume \(0<m\), \(\texttt{CP}(T,m)\), \(\texttt{SignMatrix}(T,m)\), \(s=2^a\) and \(q=2^c\) for some \(a,c\in\mathbb N\), \(m\le q\), \(\texttt{Had}(K,b)\) and \(sq^2\le b\).
+Let \(m,s,q,b\in\mathbb N\) and let \(T,K\) be matrices. Assume \(0<m\), \(\operatorname{CP}(T,m)\), \(\operatorname{SignMatrix}(T,m)\), \(s=2^a\) and \(q=2^c\) for some \(a,c\in\mathbb N\), \(m\le q\), \(\operatorname{Had}(K,b)\) and \(sq^2\le b\).
 
 Write \(N=bsq^2\). If
 \[
-16m^2\,\texttt{psi}(T,m)^2\log(2N)\le s,
+16m^2\,\psi(T,m)^2\log(2N)\le s,
 \]
-then there exists \(H:\texttt{Mat}\) such that \(\texttt{Had}(H,N)\), \(\texttt{CP}(H,N)\) and
+then there exists a matrix \(H\) such that \(\operatorname{Had}(H,N)\), \(\operatorname{CP}(H,N)\) and
 \[
-\texttt{Planted}(H,T,N,(s-1)q^2,m,s).
+\operatorname{Planted}(H,T,N,(s-1)q^2,m,s).
 \]
 
 %% compare_pivots 8fda3696dfd60ffa
-For \(m,N\in\mathbb N\), \(0<m\le N\), let \(T,S:\texttt{Mat}\) satisfy \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\). Let \(s,M\in\mathbb R\) be positive with \(Mm\,\texttt{psi}(T,m)\le s\).
+For \(m,N\in\mathbb N\), \(0<m\le N\), let \(T,S\) satisfy \(\operatorname{CP}(T,m)\) and \(\operatorname{SignMatrix}(T,m)\). Let \(s,M\in\mathbb R\) be positive with \(Mm\,\psi(T,m)\le s\).
 
-Assume \(S(i,j)=sT(i,j)\) for all \(i,j<m\), \(\texttt{ColumnCondition}(S,T,m,N,s,M)\), and \(|S(i,j)|\le M\) for all \(m\le i<N\), \(j<N\).
+Assume \(S(i,j)=sT(i,j)\) for all \(i,j<m\), \(\operatorname{ColumnCondition}(S,T,m,N,s,M)\), and \(|S(i,j)|\le M\) for all \(m\le i<N\), \(j<N\).
 
-Then \(\texttt{PrefixCP}(S,m,N)\) and, for every \(k<m\),
+Then \(\operatorname{PrefixCP}(S,m,N)\) and, for every \(k<m\),
 \[
-\texttt{pivot}(S,k)=s\,\texttt{pivot}(T,k).
+\operatorname{pivot}(S,k)=s\,\operatorname{pivot}(T,k).
 \]
 
 %% walsh_prefix 8dc47b9375135bcc
-Let \(a,k,N\in\mathbb N\) with \(k\le 2^a\) and \(k\le N\). Let \(u,v:\mathbb N\to\mathbb R\) satisfy \(\texttt{IsSign}(u(i))\) and \(\texttt{IsSign}(v(i))\) for every \(i\). Write
+Let \(a,k,N\in\mathbb N\) with \(k\le 2^a\) and \(k\le N\). Let \(u,v\) be real sequences satisfying \(\operatorname{IsSign}(u(i))\) and \(\operatorname{IsSign}(v(i))\) for every \(i\). Write
 \[
-W=\texttt{signScale}(\texttt{sylvester}(a),u,v).
+W=\operatorname{signScale}(\operatorname{sylvester}(a),u,v).
 \]
-For every \(X:\texttt{Mat}\), suppose \(|X(i,j)|\le1\) for all \(i,j<N\), \(X(i,j)=W(i,j)\) for all \(i,j<k\), and \(\texttt{RestrictedColumn}(X,W,k,2^a,j)\) for every \(k\le j<N\).
+For every matrix \(X\), suppose \(|X(i,j)|\le1\) for all \(i,j<N\), \(X(i,j)=W(i,j)\) for all \(i,j<k\), and \(\operatorname{RestrictedColumn}(X,W,k,2^a,j)\) for every \(k\le j<N\).
 
-Then \(\texttt{PrefixCP}(X,k,N)\).
+Then \(\operatorname{PrefixCP}(X,k,N)\).
 
 %% sign_encoding 5b62a130999855a3
-For all sufficiently large \(n\in\mathbb N\) and every \(A:\texttt{Mat}\), suppose \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{psi}(A,n)\le n\).
+For all sufficiently large \(n\in\mathbb N\) and every matrix \(A\), suppose \(\operatorname{CP}(A,n)\), \(|A(0,0)|=1\) and \(\psi(A,n)\le n\).
 
-Write \(m=\texttt{signOrder}(n)\). There exists \(T:\texttt{Mat}\) with \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\) such that
+Write \(m=\operatorname{signOrder}(n)\). There exists a matrix \(T\) with \(\operatorname{CP}(T,m)\) and \(\operatorname{SignMatrix}(T,m)\) such that
 \[
-\texttt{growth}(A,n)\le\texttt{growth}(T,m),
-\qquad \texttt{psi}(T,m)\le m^2.
+\operatorname{growth}(A,n)\le\operatorname{growth}(T,m),
+\qquad \psi(T,m)\le m^2.
 \]
 
 %% rounding 9f7fb1dc067d7bef
-For all sufficiently large \(n\in\mathbb N\) and every \(A:\texttt{Mat}\) with \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{psi}(A,n)\le n\), there exists \(C:\texttt{Mat}\) with \(\texttt{CP}(C,n)\), \(\texttt{OnGrid}(\texttt{bits}(n),C(i,j))\) for every \(i,j<n\), and \(C(0,0)=1\).
+For all sufficiently large \(n\in\mathbb N\) and every matrix \(A\) with \(\operatorname{CP}(A,n)\), \(|A(0,0)|=1\) and \(\psi(A,n)\le n\), there exists a matrix \(C\) with \(\operatorname{CP}(C,n)\), \(\operatorname{OnGrid}(\operatorname{bits}(n),C(i,j))\) for every \(i,j<n\), and \(C(0,0)=1\).
 
 For every \(k<n\),
 \[
 \begin{aligned}
-\tfrac12|\texttt{pivot}(A,k)|&\le|\texttt{pivot}(C,k)|,\\
-\|\texttt{leading}(C,k)^{-1}\|&\le4\|\texttt{leading}(A,k)^{-1}\|.
+\tfrac12|\operatorname{pivot}(A,k)|&\le|\operatorname{pivot}(C,k)|,\\
+\|\operatorname{leading}(C,k)^{-1}\|&\le4\|\operatorname{leading}(A,k)^{-1}\|.
 \end{aligned}
 \]
-Also \(\texttt{growth}(A,n)/2\le\texttt{growth}(C,n)\) and \(\texttt{psi}(C,n)\le8\,\texttt{psi}(A,n)\le8n\).
+Also \(\operatorname{growth}(A,n)/2\le\operatorname{growth}(C,n)\) and \(\psi(C,n)\le8\psi(A,n)\le8n\).
 
 %% binary 3e2f95e785140821
-Let \(C:\texttt{Mat}\), \(n,l\in\mathbb N\) and \(d:\texttt{Expansion}(C,n,l)\). Assume \(n>0\), \(l>0\), \(\texttt{CP}(C,n)\) and \(C(0,0)=1\).
+Let \(C\) be a matrix, \(n,l\in\mathbb N\) and \(d\in\operatorname{Expansion}(C,n,l)\). Assume \(n>0\), \(l>0\), \(\operatorname{CP}(C,n)\) and \(C(0,0)=1\).
 
-Set \(D=\texttt{Expansion.binaryMatrix}(d)\) and \(r=3\,l\,n\). Then \(\texttt{Binary}(D(i,j))\) for every \(i,j\in\mathbb N\), \(\texttt{CP}(D,r+n)\), and \(\texttt{tail}(D,r,i,j)=C(i,j)\) for every \(i,j<n\). Moreover,
+Set \(D=\operatorname{binaryMatrix}(d)\) and \(r=3\,l\,n\). Then \(\operatorname{Binary}(D(i,j))\) for every \(i,j\in\mathbb N\), \(\operatorname{CP}(D,r+n)\), and \(\operatorname{tail}(D,r,i,j)=C(i,j)\) for every \(i,j<n\). Moreover,
 \[
-\texttt{psi}(D,r+n)\le13nl\,\texttt{psi}(C,n).
+\psi(D,r+n)\le13nl\,\psi(C,n).
 \]
 
 %% real_sources b2156f380b119540
-For all sufficiently large \(n_0\in\mathbb N\), if \(n_0=2^a\) for some \(a\in\mathbb N\), then there exists \(A:\mathbb N\to\texttt{Mat}\) with \(\texttt{Tower}(n_0,A)\) satisfying both conditions below.
+For all sufficiently large \(n_0\in\mathbb N\), if \(n_0=2^a\) for some \(a\in\mathbb N\), then there exists a sequence of matrices \((A(i))_{i\in\mathbb N}\), with \(\operatorname{Tower}(n_0,A)\) satisfying both conditions below.
 
-For every \(i\in\mathbb N\), put \(n=\texttt{sourceOrder}(n_0,i)\). Then \(\texttt{CP}(A(i),n)\), \(|A(i)(0,0)|=1\), \(\texttt{psi}(A(i),n)\le n\), and \(n=2^b\) for some \(b\in\mathbb N\).
+For every \(i\in\mathbb N\), put \(n=\operatorname{sourceOrder}(n_0,i)\). Then \(\operatorname{CP}(A(i),n)\), \(|A(i)_{0,0}|=1\), \(\psi(A(i),n)\le n\), and \(n=2^b\) for some \(b\in\mathbb N\).
 
-For all sufficiently large \(i\), with \(n=\texttt{sourceOrder}(n_0,i)\),
+For all sufficiently large \(i\), with \(n=\operatorname{sourceOrder}(n_0,i)\),
 \[
 n^{\frac{1}{16}\log_2 n-7\log(\log n)}
-\le\texttt{growth}(A(i),n).
+\le\operatorname{growth}(A(i),n).
 \]
 
 %% Mat 062bcdb74e0acaee
-A \(\texttt{Mat}\) is a function \(\mathbb N\to\mathbb N\to\mathbb R\).
+A matrix is a function from \(\mathbb N\times\mathbb N\) to \(\mathbb R\).
 
 %% CP b14c384185e416e5
-For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), \(\texttt{CP}(A,n)\) holds if and only if for every \(k<n\), \(\texttt{pivot}(A,k)\ne0\) and, for every \(k\le i<n\) and \(k\le j<n\),
+For a matrix \(A\) and \(n\in\mathbb N\), \(\operatorname{CP}(A,n)\) holds if and only if for every \(k<n\), \(\operatorname{pivot}(A,k)\ne0\) and, for every \(k\le i<n\) and \(k\le j<n\),
 \[
-|\texttt{stage}(A,k,i,j)|\le|\texttt{pivot}(A,k)|.
+|\operatorname{stage}(A,k,i,j)|\le|\operatorname{pivot}(A,k)|.
 \]
 
 %% PrefixCP 272fcb0cfe86b557
-For \(A:\texttt{Mat}\) and \(k,n\in\mathbb N\), \(\texttt{PrefixCP}(A,k,n)\) holds if and only if for every \(t<k\), \(\texttt{pivot}(A,t)\ne0\) and, for every \(t\le i<n\) and \(t\le j<n\),
+For a matrix \(A\) and \(k,n\in\mathbb N\), \(\operatorname{PrefixCP}(A,k,n)\) holds if and only if for every \(t<k\), \(\operatorname{pivot}(A,t)\ne0\) and, for every \(t\le i<n\) and \(t\le j<n\),
 \[
-|\texttt{stage}(A,t,i,j)|\le|\texttt{pivot}(A,t)|.
+|\operatorname{stage}(A,t,i,j)|\le|\operatorname{pivot}(A,t)|.
 \]
 
 %% Planted 7f3b68b145f43b40
-For \(H,T:\texttt{Mat}\), \(N,d,m\in\mathbb N\) and \(s\in\mathbb R\), \(\texttt{Planted}(H,T,N,d,m,s)\) means that all four conditions hold.
+For matrices \(H,T\), \(N,d,m\in\mathbb N\) and \(s\in\mathbb R\), \(\operatorname{Planted}(H,T,N,d,m,s)\) means that all four conditions hold.
 
 \(d+m\le N\).
 
-For all \(i,j<m\), \(\texttt{tail}(H,d,i,j)=sT(i,j)\).
+For all \(i,j<m\), \(\operatorname{tail}(H,d,i,j)=sT(i,j)\).
 
-For every \(k<m\), \(\texttt{pivot}(H,d+k)=s\,\texttt{pivot}(T,k)\).
+For every \(k<m\), \(\operatorname{pivot}(H,d+k)=s\,\operatorname{pivot}(T,k)\).
 
-\(s\,\texttt{growth}(T,m)\le\texttt{growth}(H,N)\).
+\(s\,\operatorname{growth}(T,m)\le\operatorname{growth}(H,N)\).
 
 %% ColumnCondition f4f9935eefd9a032
-For \(S,T:\texttt{Mat}\), \(m,N\in\mathbb N\) and \(s,M\in\mathbb R\), \(\texttt{ColumnCondition}(S,T,m,N,s,M)\) means that for each \(j<N\), either \(|S(i,j)|\le M\) for all \(i<m\), or there exists \(\xi:\texttt{Fin}(m)\to\mathbb R\) such that
+For matrices \(S,T\), \(m,N\in\mathbb N\) and \(s,M\in\mathbb R\), \(\operatorname{ColumnCondition}(S,T,m,N,s,M)\) means that for each \(j<N\), either \(|S(i,j)|\le M\) for all \(i<m\), or there exists \(\xi\in\mathbb R^m\) such that
 \[
-\sum_{a:\texttt{Fin}(m)}|\xi(a)|\le s
+\sum_{a=0}^{m-1}|\xi_a|\le s
 \quad\text{and}\quad
-S(i,j)=\sum_{a:\texttt{Fin}(m)}\xi(a)T(i,a)
+S(i,j)=\sum_{a=0}^{m-1}\xi_aT(i,a)
 \]
 for every \(i<m\).
 
 %% psi 9372be4d10fa0759
-For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), if \(n>0\), define
+For a matrix \(A\) and \(n\in\mathbb N\), if \(n>0\), define
 \[
-\texttt{psi}(A,n)=\max_{0\le k<n}
-\frac{1+\|\texttt{leading}(A,k)^{-1}\|}{|\texttt{pivot}(A,k)|}.
+\psi(A,n)=\max_{0\le k<n}
+\frac{1+\|\operatorname{leading}(A,k)^{-1}\|}{|\operatorname{pivot}(A,k)|}.
 \]
 If \(n=0\), the value is \(0\).
 
 %% chi adf9a2dd69923ae6
-For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), if \(n>0\), define
+For a matrix \(A\) and \(n\in\mathbb N\), if \(n>0\), define
 \[
-\texttt{chi}(A,n)=\max_{0\le k<n}
-\frac{\|\texttt{interpolation}(A,n,k)\|}{|\texttt{pivot}(A,k)|}.
+\chi(A,n)=\max_{0\le k<n}
+\frac{\|\operatorname{interpolation}(A,n,k)\|}{|\operatorname{pivot}(A,k)|}.
 \]
 If \(n=0\), the value is \(0\).
 
 %% gammaHad d677b75958715d1d
-For \(n\in\mathbb N\), \(\texttt{gammaHad}(n)\) is the maximum of \(\texttt{growthSet}(n)\).
+For \(n\in\mathbb N\), \(\operatorname{gammaHad}(n)\) is the maximum of \(\operatorname{growthSet}(n)\).
 
 %% growthSet fe7221b6ee7ac59e
-For \(n\in\mathbb N\), \(\texttt{growthSet}(n)\) consists of \(0\) and all values \(\texttt{growth}(\texttt{ofSigns}(b),n)\) for \(b:\texttt{Fin}(n)\to\texttt{Fin}(n)\to\texttt{Bool}\) satisfying both \(\texttt{CP}(\texttt{ofSigns}(b),n)\) and \(\texttt{Had}(\texttt{ofSigns}(b),n)\).
+For \(n\in\mathbb N\), \(\operatorname{growthSet}(n)\) consists of \(0\) and all values \(\operatorname{growth}(\operatorname{ofSigns}(b),n)\) for Boolean matrices \(b\) of order \(n\) satisfying both \(\operatorname{CP}(\operatorname{ofSigns}(b),n)\) and \(\operatorname{Had}(\operatorname{ofSigns}(b),n)\).
 
 %% HadamardOrder 69e74abe849b5a44
-For \(h\in\mathbb N\), \(\texttt{HadamardOrder}(h)\) holds if and only if \(h>0\) and there exists \(K:\texttt{Mat}\) such that \(\texttt{Had}(K,h)\).
+For \(h\in\mathbb N\), \(\operatorname{HadamardOrder}(h)\) holds if and only if \(h>0\) and there exists a matrix \(K\) such that \(\operatorname{Had}(K,h)\).
 
 %% Had b0deb6590ccf6cbf
-For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), \(\texttt{Had}(A,n)\) is \(\texttt{IsHadamard}\) applied to the function \(i,j\mapsto A(i,j)\) on \(\texttt{Fin}(n)\times\texttt{Fin}(n)\).
+For a matrix \(A\) and \(n\in\mathbb N\), \(\operatorname{Had}(A,n)\) holds if and only if \(\operatorname{IsHadamard}((A(i,j))_{0\le i,j<n})\).
 
 %% IsHadamard 59cbc7b915a32ca6
-Let \(\iota\) be a type with \(\texttt{Fintype}\) and \(\texttt{DecidableEq}\), and let \(A:\iota\to\iota\to\mathbb R\). Then \(\texttt{IsHadamard}(A)\) means that for every \(i,j:\iota\), \(\texttt{IsSign}(A(i,j))\) and
+Let \(I\) be a finite set and \(A\in\mathbb R^{I\times I}\). Then \(\operatorname{IsHadamard}(A)\) holds if and only if, for all \(i,j\in I\), \(\operatorname{IsSign}(A(i,j))\) and
 \[
-\sum_{k:\iota} A(i,k) A(j,k) =
-\begin{cases}\texttt{Fintype.card}(\iota)&\text{if }i=j,\\0&\text{otherwise}.\end{cases}
+\sum_{k\in I} A(i,k) A(j,k)=
+\begin{cases}|I|&\text{if }i=j,\\0&\text{otherwise}.\end{cases}
 \]
 
 %% SU.choose_amplifier eff8ea68963de84f
-For every \(n\in\mathbb N\) with \(\texttt{SU.Parameters}(n)\) and every \(A:\texttt{Mat}\) satisfying \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{alpha}(n)/4\le\|\texttt{leading}(A,n)\|\), there exist \(W,Q:\texttt{Mat}\) such that \(\texttt{AmplifierData}(A,W,Q,n)\).
+For every \(n\in\mathbb N\) with \(\operatorname{Parameters}(n)\) and every matrix \(A\) satisfying \(\operatorname{CP}(A,n)\), \(|A(0,0)|=1\) and \(\alpha(n)/4\le\|\operatorname{leading}(A,n)\|\), there exist matrices \(W,Q\) such that \(\operatorname{AmplifierData}(A,W,Q,n)\).
 
 %% ShahUrschel f1834150843f5212
-For all sufficiently large \(n\in\mathbb N\), for every \(A:\texttt{Mat}\) with \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{alpha}(n)/4\le\|\texttt{leading}(A,n)\|\), there exist \(W,Q:\texttt{Mat}\) such that \(\texttt{AmplifierData}(A,W,Q,n)\).
+For all sufficiently large \(n\in\mathbb N\), for every matrix \(A\) with \(\operatorname{CP}(A,n)\), \(|A(0,0)|=1\) and \(\alpha(n)/4\le\|\operatorname{leading}(A,n)\|\), there exist matrices \(W,Q\) such that \(\operatorname{AmplifierData}(A,W,Q,n)\).
 
 %% walsh_hadamard c14a8c94337f1877
-For every \(n\in\mathbb N\), \(\texttt{IsHadamard}(\texttt{walsh})\) holds with the implicit parameter of \(\texttt{walsh}\) set to \(n\).
+For every \(n\in\mathbb N\), \(\operatorname{IsHadamard}(\operatorname{walsh}_n)\) holds.
 
 %% chains 7eea344187d2f2e8
-For \(l,i,j\in\mathbb N\), set \(a=\texttt{Nat.div}(i,3)\), \(b=\texttt{Nat.div}(j,3)\), \(u=i\bmod 3\) and \(v=j\bmod 3\).
+For \(l,i,j\in\mathbb N\), set \(a=\lfloor i/3\rfloor\), \(b=\lfloor j/3\rfloor\), \(u=i\bmod 3\) and \(v=j\bmod 3\).
 
-If \(a=b\), then \(\texttt{chains}(l,i,j)=\texttt{halfGadget}(0,0,0,u,v)\).
+If \(a=b\), then \(\operatorname{chains}(l,i,j)=\operatorname{halfGadget}(0,0,0,u,v)\).
 
-If \(b<a\), \(\texttt{Nat.div}(a,l)=\texttt{Nat.div}(b,l)\) and \(u=v=2\), then \(\texttt{chains}(l,i,j)=1\).
+If \(b<a\), \((l=0\ \lor\ (l>0\land\lfloor a/l\rfloor=\lfloor b/l\rfloor))\) and \(u=v=2\), then \(\operatorname{chains}(l,i,j)=1\).
 
-In all other cases, \(\texttt{chains}(l,i,j)=0\).
+In all other cases, \(\operatorname{chains}(l,i,j)=0\).
 
 %% amplifier 703fa3216ff389fb
-For \(A,W,Q:\texttt{Mat}\) and \(n,i,j\in\mathbb N\), put \(u=i\bmod n\), \(v=j\bmod n\) and
+For matrices \(A,W,Q\) and \(n,i,j\in\mathbb N\), put \(u=i\bmod n\), \(v=j\bmod n\) if \(n>0\), and \(u=i,\ v=j\) if \(n=0\). Let
 \[
-p=(\texttt{Nat.div}(i,n),\texttt{Nat.div}(j,n)).
+p=\begin{cases}(\lfloor i/n\rfloor,\lfloor j/n\rfloor)&n>0,\\(0,0)&n=0.\end{cases}
 \]
-Define \(\texttt{amplifier}(A,W,Q,n,i,j)\) as follows.
+Define \(\operatorname{amplifier}(A,W,Q,n,i,j)\) as follows.
 
 If \(p=(0,0)\) or \(p=(1,1)\), the value is \(1\) when \(u=v\) and \(0\) otherwise.
 
 For the remaining pairs the value is
 \[
 \begin{cases}
-\texttt{alpha}(n)\,Q(v,u)&p=(0,2),\\
-\frac{\texttt{gammaScale}(n)}{\|\texttt{leading}(A,n)\|}\,A(u,v)&p=(0,3),\\
-\texttt{beta}(n)\,\texttt{productAt}(n,W,\texttt{tr}(Q),u,v)&p=(1,2),\\
-\texttt{alpha}(n)\,\texttt{productAt}(n,W,Q,u,v)&p=(2,0),\\
-\texttt{beta}(n)\,W(v,u)&p=(3,1),\\
+\alpha(n)\,Q(v,u)&p=(0,2),\\
+\frac{\operatorname{gammaScale}(n)}{\|\operatorname{leading}(A,n)\|}\,A(u,v)&p=(0,3),\\
+\beta(n)\,\operatorname{productAt}(n,W,\operatorname{tr}(Q),u,v)&p=(1,2),\\
+\alpha(n)\,\operatorname{productAt}(n,W,Q,u,v)&p=(2,0),\\
+\beta(n)\,W(v,u)&p=(3,1),\\
 0&\text{otherwise}.
 \end{cases}
 \]
 
 %% Expansion.panel 13513f66b29d2ce7
-For \(C:\texttt{Mat}\), \(n,l\in\mathbb N\), \(d:\texttt{Expansion}(C,n,l)\) and \(t,i,j\in\mathbb N\), put \(r=3\,l\,n\). Define \(\texttt{Expansion.panel}(d,t,i,j)\) by the following cases.
+For a matrix \(C\), \(n,l\in\mathbb N\), \(d\in\operatorname{Expansion}(C,n,l)\) and \(t,i,j\in\mathbb N\), put \(r=3\,l\,n\). Define \(\operatorname{panel}(d,t,i,j)\) by the following cases.
 
-If \(i<r\) and \(j<r\), use \(\texttt{chains}(l,i,j)\).
+If \(i<r\) and \(j<r\), use \(\operatorname{chains}(l,i,j)\).
 
-If \(i<r\) and \(j\ge r\), use \(\texttt{chainRight}(l,t,i,j-r)\).
+If \(i<r\) and \(j\ge r\), use \(\operatorname{chainRight}(l,t,i,j-r)\).
 
-If \(i\ge r\) and \(j<r\), use \(\texttt{chainLeft}(d.E,l,i-r,j)\).
+If \(i\ge r\) and \(j<r\), use \(\operatorname{chainLeft}(E_d,l,i-r,j)\).
 
-If \(i\ge r\) and \(j\ge r\), use \(\texttt{digitPrefix}(d.E,\texttt{taken}(l,t,j-r),i-r,j-r)\).
+If \(i\ge r\) and \(j\ge r\), use \(\operatorname{digitPrefix}(E_d,\operatorname{taken}(l,t,j-r),i-r,j-r)\).
 
 %% Transfer.sigma 56cad8c1c3c53600
-Let \(m,r,h\in\mathbb N\), \(T:\texttt{Mat}\), \(j_0:\texttt{Fin}(m)\), \(\texttt{row},\texttt{col}:\texttt{Fin}(m)\hookrightarrow\texttt{Fin}(r)\), \(z:\texttt{Transfer.Axis}(h,r)\) and \(x:\texttt{Fin}(r)\).
-
-Set \(u=\texttt{Transfer.labelLookup}(\texttt{row},x)\) and \(v=\texttt{Transfer.labelLookup}(\texttt{col},z.2)\). Define \(\texttt{Transfer.sigma}(T,j_0,\texttt{row},\texttt{col},z,x)\) as follows.
-
-If \(u=\texttt{some}(i)\) and \(v=\texttt{some}(j)\), use \(T(i,j)\).
-
-If \(u=\texttt{some}(i)\) and \(v=\texttt{none}\), use \(\texttt{Transfer.alt}(z.1)\,T(i,j_0)\).
-
-If \(u=\texttt{none}\), use \(\texttt{Transfer.alt}(z.1)\).
+Let \(m,r,h\in\mathbb N\), let \(T\) be a matrix and let \(0\le j_0<m\). Let \(\rho,\kappa\) be injections from \(\{0,\ldots,m-1\}\) to \(\{0,\ldots,r-1\}\). For \(z=(z_1,z_2)\in\operatorname{Axis}(h,r)\) and \(0\le x<r\), define
+\[
+\begin{aligned}
+&\sigma(T,j_0,\rho,\kappa,z,x)\\
+&=\begin{cases}
+T(i,j)&x=\rho(i),\ z_2=\kappa(j),\\
+\operatorname{alt}(z_1)\,T(i,j_0)&x=\rho(i),\ z_2\notin\operatorname{im}\kappa,\\
+\operatorname{alt}(z_1)&x\notin\operatorname{im}\rho.
+\end{cases}
+\end{aligned}
+\]
 
 %% enlarged 37296bdacb705fc5
-Let \(D:\texttt{Mat}\) and \(r,i,j\in\mathbb N\). Define \(\texttt{enlarged}(D,r,i,j)\) by the following cases.
+Let \(D\) be a matrix and \(r,i,j\in\mathbb N\). Define \(\operatorname{enlarged}(D,r,i,j)\) by the following cases.
 
 If \(i,j<2r\), the value is \(1\) when \(i=j\) and \(0\) otherwise.
 
@@ -366,197 +359,542 @@ If \(j<2r\le i\), the value is \(1\) when \(r+(i-2r)=j\) and \(0\) otherwise.
 If \(i,j\ge2r\), the value is \(D(i-2r,j-2r)\).
 
 %% ofSigns 57e06fba03169441
-For \(n,i,j\in\mathbb N\) and \(b:\texttt{Fin}(n)\to\texttt{Fin}(n)\to\texttt{Bool}\), define \(\texttt{ofSigns}(b,i,j)\) to be \(0\) if \(i\ge n\) or \(j\ge n\).
+For \(n,i,j\in\mathbb N\) and a Boolean matrix \(b\) of order \(n\), define \(\operatorname{ofSigns}(b,i,j)\) to be \(0\) if \(i\ge n\) or \(j\ge n\).
 
-For \(i,j<n\), its value is \(1\) if \(b(i,j)=\texttt{true}\) and \(-1\) otherwise.
+For \(i,j<n\), its value is \(1\) if \(b(i,j)\) is true and \(-1\) otherwise.
 
 %% Transfer.orderedMatrix 2a51d7ff46c4c792
-Let \(X\) be a type, \(N,i,j\in\mathbb N\), \(A:X\to X\to\mathbb R\) and \(r,c:\texttt{Fin}(N)\simeq X\). Define \(\texttt{Transfer.orderedMatrix}(A,r,c,i,j)\) to be \(A(r(i),c(j))\) if \(i,j<N\), and \(0\) otherwise.
+Let \(X\) be a set, \(N,i,j\in\mathbb N\), \(A\in\mathbb R^{X\times X}\) and \(r,c\) be bijections from \(\{0,\ldots,N-1\}\) to \(X\). Define
+\[
+\operatorname{orderedMatrix}(A,r,c,i,j)=
+\begin{cases}
+A(r(i),c(j))&i,j<N,\\
+0&\text{otherwise}.
+\end{cases}
+\]
 
 %% SU.projected_distance ae95359f67618f8d
-Let \(n\in\mathbb N\), \(I,J,T:\texttt{SU.Indices}(n)\), \(j:\texttt{Fin}(n)\), \(\delta\in\mathbb R\) and \(U,V:\texttt{SU.O}(n)\). Suppose \(V\in\texttt{SU.separated}(I,J,\texttt{insert}(j,T),\delta)\) and, for every \(i\notin(J\cup T)^{\mathrm c}\), \(\texttt{SU.act}(V)(\texttt{SU.axis}(i))=\texttt{SU.act}(U)(\texttt{SU.axis}(i))\).
+Let \(n\in\mathbb N\), \(I,J,T\in\operatorname{Indices}(n)\), \(0\le j<n\), \(\delta\in\mathbb R\) and \(U,V\in\operatorname{O}(n)\). Suppose \(V\in\operatorname{separated}(I,J,T\cup\{j\},\delta)\) and, for every \(i\notin(J\cup T)^{\mathrm c}\), \(\operatorname{act}(V)(\operatorname{axis}(i))=\operatorname{act}(U)(\operatorname{axis}(i))\).
 
-For any \(y:\texttt{SU.Vec}(n)\) with \(\texttt{SU.act}(V)(\texttt{SU.axis}(j))=\texttt{SU.act}(U)(y)\), put \(P=\texttt{SU.perp}(\texttt{SU.cut}(I,J,U))\cdot\texttt{SU.rows}(I,U)\). Then \(\delta\le\|\texttt{Matrix.toEuclideanLin}(P)(y)\|^2\).
+For any \(y\in\operatorname{Vec}(n)\) with \(\operatorname{act}(V)(\operatorname{axis}(j))=\operatorname{act}(U)(y)\), put \(P=\operatorname{perp}(\operatorname{cut}(I,J,U))\cdot\operatorname{rows}(I,U)\). Then \(\delta\le\|Py\|^2\).
 
 %% Chain.previous_norm f32ec2825ac27186
-For all \(l,k,r\in\mathbb N\) with \(3r\le k\) and all \(z:\mathbb N\to\mathbb R\), let \(u=\texttt{Chain.applyChain}(l,k,z)\). Then
+For all \(l,k,r\in\mathbb N\) with \(3r\le k\) and all real sequences \(z\), let \(u=\operatorname{applyChain}(l,k,z)\). Then
 \[
-\sqrt{\sum_{a<r}\texttt{Chain.previous}(l,z,a)^2}
-\le 2\sqrt{\tfrac34}\sqrt{\sum_{a<r}\texttt{Chain.energy}(u,a)}.
+\sqrt{\sum_{a<r}\operatorname{previous}(l,z,a)^2}
+\le 2\sqrt{\tfrac34}\sqrt{\sum_{a<r}\operatorname{energy}(u,a)}.
 \]
 
 %% SU.sum_norm_sq d50b998f6016c849
-For every \(n\in\mathbb N\), write \(I=\texttt{Fin}(n)\oplus\texttt{Fin}(n)\) and \(e=\texttt{EuclideanSpace.equiv}(I,\mathbb R)\). For all \(x:I\to\mathbb R\),
+For \(n\in\mathbb N\), let \(I=\{0,\ldots,n-1\}\) and \(x\in\mathbb R^{I\sqcup I}\). Let \(x_1,x_2\) be the restrictions of \(x\) to the two copies of \(I\). Then
 \[
-\begin{aligned}
-\|e.\texttt{symm}(x)\|^2
-&=\|\texttt{SU.vec}(x\circ\texttt{Sum.inl})\|^2\\
-&\quad+\|\texttt{SU.vec}(x\circ\texttt{Sum.inr})\|^2.
-\end{aligned}
+\|x\|_2^2=\|\operatorname{vec}(x_1)\|^2+\|\operatorname{vec}(x_2)\|^2.
 \]
 
 %% IsSign abfa3683a635ab33
-For \(x:\mathbb R\), \(\texttt{IsSign}(x)\) holds if and only if \(x=1\) or \(x=-1\).
+For \(x\in\mathbb R\), \(\operatorname{IsSign}(x)\) holds if and only if \(x=1\) or \(x=-1\).
 
 %% SignMatrix 9d08c9face67af09
-For \(T:\texttt{Mat}\) and \(n:\mathbb N\), \(\texttt{SignMatrix}(T,n)\) holds if and only if \(\texttt{IsSign}(T(i,j))\) for all \(i,j<n\).
+For a matrix \(T\) and \(n\in\mathbb N\), \(\operatorname{SignMatrix}(T,n)\) holds if and only if \(\operatorname{IsSign}(T(i,j))\) for all \(i,j<n\).
 
 %% leading ab2cc9050d47555a
-For \(A:\texttt{Mat}\) and \(k:\mathbb N\), define \(\texttt{leading}(A,k):\texttt{Matrix}(\texttt{Fin}(k),\texttt{Fin}(k),\mathbb R)\) by
+For a matrix \(A\) and \(k\in\mathbb N\), define
 \[
-\texttt{leading}(A,k)(i,j):=A(i,j).
+\operatorname{leading}(A,k)=(A(i,j))_{0\le i,j<k}.
 \]
 
 %% update 51c862aafc85fbf0
-For \(A:\texttt{Mat}\) and \(k:\mathbb N\), define
+For a matrix \(A\) and \(k\in\mathbb N\), define
 \[
-\texttt{update}(A,k)(i,j):=A(i,j)-\frac{A(i,k)A(k,j)}{A(k,k)}.
+\operatorname{update}(A,k)(i,j)=A(i,j)-\frac{A(i,k)A(k,j)}{A(k,k)}.
 \]
 
 %% stage a553044109f88a9c
-For \(A:\texttt{Mat}\), define
+For a matrix \(A\), define
 \[
 \begin{aligned}
-\texttt{stage}(A,0)&:=A,\\
-\texttt{stage}(A,k+1)&:=\texttt{update}(\texttt{stage}(A,k),k).
+\operatorname{stage}(A,0)&=A,\\
+\operatorname{stage}(A,k+1)&=\operatorname{update}(\operatorname{stage}(A,k),k).
 \end{aligned}
 \]
 
 %% pivot 2b8537ea173cdc83
-For \(A:\texttt{Mat}\) and \(k:\mathbb N\), define
+For a matrix \(A\) and \(k\in\mathbb N\), define
 \[
-\texttt{pivot}(A,k):=\texttt{stage}(A,k,k,k).
+\operatorname{pivot}(A,k)=\operatorname{stage}(A,k,k,k).
 \]
 
 %% tail aaec59a7368c255c
-For \(H:\texttt{Mat}\) and \(d:\mathbb N\), define
+For a matrix \(H\) and \(d\in\mathbb N\), define
 \[
-\texttt{tail}(H,d,i,j):=\texttt{stage}(H,d,d+i,d+j).
+\operatorname{tail}(H,d,i,j)=\operatorname{stage}(H,d,d+i,d+j).
 \]
 
 %% peak a76428d38e3cdc48
-For \(A:\texttt{Mat}\), define
+For a matrix \(A\), define
 \[
 \begin{aligned}
-\texttt{peak}(A,0)&:=0,\\
-\texttt{peak}(A,k+1)&:=\max(\texttt{peak}(A,k),|\texttt{pivot}(A,k)|).
+\operatorname{peak}(A,0)&=0,\\
+\operatorname{peak}(A,k+1)&=\max(\operatorname{peak}(A,k),|\operatorname{pivot}(A,k)|).
 \end{aligned}
 \]
 
 %% growth c3d2f6bc8e6b1df7
-For \(A:\texttt{Mat}\) and \(n:\mathbb N\), define
+For a matrix \(A\) and \(n\in\mathbb N\), define
 \[
-\texttt{growth}(A,n):=\frac{\texttt{peak}(A,n)}{|A(0,0)|}.
+\operatorname{growth}(A,n)=\frac{\operatorname{peak}(A,n)}{|A(0,0)|}.
 \]
 
 %% Eligible c051c24eb8888123
-For \(N:\mathbb N\), \(\texttt{Eligible}(N)\) holds if and only if there exist \(h,d:\mathbb N\) such that \(\texttt{HadamardOrder}(h)\), \(N=h\cdot2^d\) and \(h\le2^d\).
+For \(N\in\mathbb N\), \(\operatorname{Eligible}(N)\) holds if and only if there exist \(h,d\in\mathbb N\) such that \(\operatorname{HadamardOrder}(h)\), \(N=h\cdot2^d\) and \(h\le2^d\).
 
 %% Binary f8fb0848ac63efc5
-For \(x:\mathbb R\), \(\texttt{Binary}(x)\) holds if and only if \(x=0\) or \(x=1\).
+For \(x\in\mathbb R\), \(\operatorname{Binary}(x)\) holds if and only if \(x=0\) or \(x=1\).
 
 %% Expansion 6cc1b5dad63a42a9
-For \(C:\texttt{Mat}\) and \(n,l:\mathbb N\), an \(\texttt{Expansion}(C,n,l)\) consists of \(E:\mathbb N\to\texttt{Mat}\) with the following properties.
+For a matrix \(C\) and \(n,l\in\mathbb N\), an \(\operatorname{Expansion}(C,n,l)\) consists of a sequence of matrices \((E(a))_{a\in\mathbb N}\) with the following properties.
 
-For all \(a,i,j\), \(\texttt{Binary}(E(a,i,j))\).
+For all \(a,i,j\), \(\operatorname{Binary}(E(a,i,j))\).
 
 For all \(i,j<n\), \(E(0,i,j)=\lceil C(i,j)\rceil\).
 
-For all \(i,j<n\), \(\texttt{digitPrefix}(E,l,i,j)=C(i,j)\).
+For all \(i,j<n\), \(\operatorname{digitPrefix}(E,l,i,j)=C(i,j)\).
 
-For all \(i,j\), \(-1<\texttt{digitPrefix}(E,l,i,j)\).
+For all \(i,j\), \(-1<\operatorname{digitPrefix}(E,l,i,j)\).
 
 %% Expansion.binaryMatrix 135da6c23fb008b5
-For \(d:\texttt{Expansion}(C,n,l)\), define
+For \(d\in\operatorname{Expansion}(C,n,l)\), define
 \[
-\texttt{Expansion.binaryMatrix}(d):=\texttt{Expansion.panel}(d,0).
+\operatorname{binaryMatrix}(d)=\operatorname{panel}(d,0).
 \]
 
 %% RestrictedColumn d1ffcdf8fccf711a
-For \(X,W:\texttt{Mat}\) and \(k,n,j:\mathbb N\), \(\texttt{RestrictedColumn}(X,W,k,n,j)\) holds if and only if there exist \(b<n\) and \(c:\mathbb R\) such that \((c=0\lor\texttt{IsSign}(c))\) and for all \(i<k\),
+For matrices \(X,W\) and \(k,n,j\in\mathbb N\), \(\operatorname{RestrictedColumn}(X,W,k,n,j)\) holds if and only if there exist \(b<n\) and \(c\in\mathbb R\) such that \((c=0\lor\operatorname{IsSign}(c))\) and for all \(i<k\),
 \[
 X(i,j)=c\,W(i,b).
 \]
 
 %% signScale d02bad8f4a949e30
-For \(A:\texttt{Mat}\) and \(u,v:\mathbb N\to\mathbb R\), define
+For a matrix \(A\) and real sequences \(u,v\), define
 \[
-\texttt{signScale}(A,u,v)(i,j):=u(i)A(i,j)v(j).
+\operatorname{signScale}(A,u,v)(i,j)=u(i)A(i,j)v(j).
 \]
 
 %% sylvester f159f6b2a3be7837
-For \(a:\mathbb N\), define
+For \(a\in\mathbb N\), define
 \[
-\texttt{sylvester}(a)(i,j):=\texttt{walsh}(\texttt{label}(a,i),\texttt{label}(a,j)).
+\operatorname{sylvester}(a)(i,j)=\operatorname{walsh}(\operatorname{label}(a,i),\operatorname{label}(a,j)).
 \]
 
 %% bits ffaca97ea8aa1fba
-For \(n:\mathbb N\), define
+For \(n\in\mathbb N\), define
 \[
-\texttt{bits}(n):=\left\lceil(\log n/\log 2)^2\right\rceil_{+}.
+\operatorname{bits}(n)=\left\lceil(\log n/\log 2)^2\right\rceil.
 \]
 
 %% OnGrid a7a8f2e46cfe9589
-For \(l:\mathbb N\) and \(x:\mathbb R\), \(\texttt{OnGrid}(l,x)\) holds if and only if \(-1<x\), \(x\le1\) and there exists \(z:\mathbb Z\) such that \(x=(z:\mathbb R)/2^l\).
+For \(l\in\mathbb N\) and \(x\in\mathbb R\), \(\operatorname{OnGrid}(l,x)\) holds if and only if \(-1<x\), \(x\le1\) and there exists \(z\in\mathbb Z\) such that \(x=z/2^l\).
 
 %% signOrder 0762949b1ea30c81
-For \(n:\mathbb N\), define \(\texttt{signOrder}(n):=3(3\,\texttt{bits}(n)+1)n+1\).
+For \(n\in\mathbb N\), define \(\operatorname{signOrder}(n)=3(3\,\operatorname{bits}(n)+1)n+1\).
 
 %% sourceOrder 5ab1d5663a14d00c
-For \(n_0,i:\mathbb N\), define \(\texttt{sourceOrder}(n_0,i):=4^i n_0\).
+For \(n_0,i\in\mathbb N\), define \(\operatorname{sourceOrder}(n_0,i)=4^i n_0\).
 
 %% SourceScales a7e0f17730eecc4d
-For \(n:\mathbb N\), \(\texttt{SourceScales}(n)\) requires \(0<n\), \(\exp(1)\le\log n\), \(2\le\log n\) and
+For \(n\in\mathbb N\), \(\operatorname{SourceScales}(n)\) requires \(0<n\), \(\exp(1)\le\log n\), \(2\le\log n\) and
 \[
 \begin{aligned}
-1&\le\texttt{alpha}(n),\\
-2\,\texttt{alpha}(n)&\le n,\\
-3\,\texttt{alpha}(n)&\le n,\\
-100&\le\texttt{alpha}(n),\\
-2\,\texttt{beta}(n)&\le\texttt{alpha}(n),\\
-\texttt{alpha}(n)&\le\texttt{alpha}(4n),\\
-\texttt{alpha}(4n)&\le4\,\texttt{alpha}(n),\\
-1&\le\texttt{beta}(n).
+1&\le\alpha(n),\\
+2\,\alpha(n)&\le n,\\
+3\,\alpha(n)&\le n,\\
+100&\le\alpha(n),\\
+2\,\beta(n)&\le\alpha(n),\\
+\alpha(n)&\le\alpha(4n),\\
+\alpha(4n)&\le4\,\alpha(n),\\
+1&\le\beta(n).
 \end{aligned}
 \]
 
 %% SU.Parameters ded117846762b799
-For \(n:\mathbb N\), \(\texttt{SU.Parameters}(n)\) extends \(\texttt{SourceScales}(n)\) with \(2\le n\) and \(100000\le\log n\).
+For \(n\in\mathbb N\), \(\operatorname{Parameters}(n)\) extends \(\operatorname{SourceScales}(n)\) with \(2\le n\) and \(100000\le\log n\).
 
 %% LargeSource f6d4cab78b417174
-For \(n:\mathbb N\), \(\texttt{LargeSource}(n)\) extends \(\texttt{SU.Parameters}(n)\) with the following conditions.
+For \(n\in\mathbb N\), \(\operatorname{LargeSource}(n)\) extends \(\operatorname{Parameters}(n)\) with the following conditions.
 
-\(n/\texttt{alpha}(n)\le n\).
+\(n/\alpha(n)\le n\).
 
-For every \(a:\mathbb R\) with \(\texttt{alpha}(n)/4\le a\) and \(a\le3\,\texttt{alpha}(n)\), \(n/\texttt{amplifierScale}(n,a)\le n\).
+For every \(a\in\mathbb R\) with \(\alpha(n)/4\le a\) and \(a\le3\,\alpha(n)\), \(n/\operatorname{amplifierScale}(n,a)\le n\).
 
-\(\texttt{psiLoss}(n)\le n\).
+\(\operatorname{psiLoss}(n)\le n\).
 
 %% SourceState 9ff3bfe4c9d80ff1
-For \(A:\texttt{Mat}\) and \(n:\mathbb N\), \(\texttt{SourceState}(A,n)\) requires \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and
+For a matrix \(A\) and \(n\in\mathbb N\), \(\operatorname{SourceState}(A,n)\) requires \(\operatorname{CP}(A,n)\), \(|A(0,0)|=1\) and
 \[
 \begin{aligned}
-\texttt{alpha}(n)/4&\le\|\texttt{leading}(A,n)\|,\\
-\|\texttt{leading}(A,n)\|&\le3\,\texttt{alpha}(n),\\
-\texttt{psi}(A,n)&\le n,\\
-\texttt{chi}(A,n)&\le n(\log n)^3.
+\alpha(n)/4&\le\|\operatorname{leading}(A,n)\|,\\
+\|\operatorname{leading}(A,n)\|&\le3\,\alpha(n),\\
+\psi(A,n)&\le n,\\
+\chi(A,n)&\le n(\log n)^3.
 \end{aligned}
 \]
 
 %% Tower d1afc2bb45d3b50d
-For \(n_0:\mathbb N\) and \(A:\mathbb N\to\texttt{Mat}\), \(\texttt{Tower}(n_0,A)\) requires the following.
+For \(n_0\in\mathbb N\) and a sequence of matrices \((A(i))_{i\in\mathbb N}\), \(\operatorname{Tower}(n_0,A)\) requires the following.
 
-For every \(i\), \(\texttt{LargeSource}(\texttt{sourceOrder}(n_0,i))\).
+For every \(i\), \(\operatorname{LargeSource}(\operatorname{sourceOrder}(n_0,i))\).
 
-There exists \(t:\mathbb R\) with \(0<t\), \(t<1\), \(A(0)=\texttt{seed}(t)\) and \(\|\texttt{leading}(A(0),n_0)\|=\texttt{alpha}(n_0)\).
+There exists \(t\in\mathbb R\) with \(0<t\), \(t<1\), \(A(0)=\operatorname{seed}(t)\) and \(\|\operatorname{leading}(A(0),n_0)\|=\alpha(n_0)\).
 
-For every \(i\), \(\texttt{SourceState}(A(i),\texttt{sourceOrder}(n_0,i))\).
+For every \(i\), \(\operatorname{SourceState}(A(i),\operatorname{sourceOrder}(n_0,i))\).
 
-For every \(i\), there exist \(W,Q:\texttt{Mat}\) such that
+For every \(i\), there exist matrices \(W,Q\) such that
 \[
-\texttt{AmplifierData}(\texttt{tr}(A(i)),W,Q,\texttt{sourceOrder}(n_0,i))
+\operatorname{AmplifierData}(\operatorname{tr}(A(i)),W,Q,\operatorname{sourceOrder}(n_0,i))
 \]
 and
 \[
-A(i+1)=\texttt{amplifier}(\texttt{tr}(A(i)),W,Q,\texttt{sourceOrder}(n_0,i)).
+A(i+1)=\operatorname{amplifier}(\operatorname{tr}(A(i)),W,Q,\operatorname{sourceOrder}(n_0,i)).
+\]
+
+%% SU.flip cab392827f231dcc
+For \(i\in I\), the permutation \(\operatorname{flip}(i)\) of \(\operatorname{Signs}(I)\) sends \(s\) to the function
+\[
+j\mapsto\begin{cases}\neg s(j)&j=i,\\s(j)&j\ne i.\end{cases}
+\]
+
+%% SU.whole f4327ae09060aa60
+For \(n\in\mathbb N\), \(\operatorname{whole}(n)\) is the entire group \(\operatorname{O}(n)\), viewed as a compact subset with nonempty interior.
+
+%% SU.imageEquiv f379a641abe99d1f
+For an injection \(\rho\) from \(\{0,\ldots,m-1\}\) into \(\{0,\ldots,n-1\}\), \(\operatorname{imageEquiv}(\rho)\) is the bijection \(i\mapsto\rho(i)\) from the domain of \(\rho\) onto its image.
+
+%% permNat 86d406190eb3e3ae
+For a permutation \(p\) of \(\{0,\ldots,n-1\}\) and \(i\in\mathbb N\), define
+\[
+\operatorname{permNat}(p,i)=\begin{cases}p(i)&i<n,\\i&i\ge n.\end{cases}
+\]
+
+%% SU.asOrthogonal 8d9d4fc418494dba
+If \(W\in\operatorname{Sq}(n)\) satisfies \(W^{\mathsf T}W=I\), then \(\operatorname{asOrthogonal}(W)\) is \(W\) viewed as an element of \(\operatorname{O}(n)\).
+
+%% SU.extend c9ba4e6e1dae2232
+For \(X\in\operatorname{Sq}(n)\) and \(i,j\in\mathbb N\), define
+\[
+\operatorname{extend}(X)(i,j)=\begin{cases}X(i,j)&i,j<n,\\0&\text{otherwise}.\end{cases}
+\]
+
+%% SU.halves e65a7143f33af3a6
+The bijection \(\operatorname{halves}(n)\) from two disjoint copies of \(\{0,\ldots,n-1\}\) onto \(\{0,\ldots,2n-1\}\) sends \(i\) in the first copy to \(i\) and \(i\) in the second to \(n+i\).
+
+%% last_row_identity d8eaa98cacac06fb
+Assume \(\operatorname{CP}(A,k+1)\). Let \(M=\operatorname{leading}(A,k+1)\) and let \(e\) be the inclusion of the first \(k\) indices into the first \(k+1\). Put
+\[
+H=\operatorname{rectangle}(A,k+1,k)\operatorname{leading}(A,k)^{-1}\operatorname{selector}(e).
+\]
+Then for every \(0\le j\le k\),
+\[
+\operatorname{pivot}(A,k)(M^{-1})_{kj}=(I-H)_{kj}.
+\]
+
+%% Cube 232d5614913a92cd
+Let \(\operatorname{Cube}(0)\) consist of the empty tuple and define
+\[
+\operatorname{Cube}(n+1)=\{0,1\}\times\operatorname{Cube}(n).
+\]
+
+%% cubeFin 1be9adbb280747fe
+For every \(n\in\mathbb N\), \(\operatorname{Cube}(n)\) is finite.
+
+%% cubeEq 436cf3640b1bf987
+For every \(n\in\mathbb N\), equality on \(\operatorname{Cube}(n)\) is decidable.
+
+%% index 50cfae7c783efdd7
+The bijection \(\operatorname{index}(n)\) from \(\operatorname{Cube}(n)\) onto \(\{0,\ldots,2^n-1\}\) sends the empty tuple to \(0\) for \(n=0\). For \(b\in\{0,1\}\) and \(x\in\operatorname{Cube}(n)\),
+\[
+\operatorname{index}(n+1)(b,x)=2^n b+\operatorname{index}(n)(x).
+\]
+
+%% label 59435306bd96e5dc
+For \(n,i\in\mathbb N\), define
+\[
+\operatorname{label}(n,i)=\operatorname{index}(n)^{-1}(i\bmod 2^n).
+\]
+
+%% inputMap deff57c19e368649
+For a matrix \(A\) and \(n\in\mathbb N\), let \(e\) be the inclusion of the first \(n\) indices into the first \(3n\). Define
+\[
+\operatorname{inputMap}(A,n)=
+\frac{\operatorname{gammaScale}(n)}{\|\operatorname{leading}(A,n)\|}
+\operatorname{selector}(e)^{\mathsf T}.
+\]
+
+%% middleEmbedding 0925210bec25c61c
+For \(n\in\mathbb N\), \(\operatorname{middleEmbedding}(n)\) is the injection \(i\mapsto n+i\) from \(\{0,\ldots,n-1\}\) into \(\{0,\ldots,3n-1\}\).
+
+%% late_interpolation_identity f0e961c1976c3be2
+Assume \(\operatorname{Parameters}(n)\), \(\operatorname{AmplifierData}(A,W,Q,n)\), \(\operatorname{CP}(A,n)\) and \(k\le n\). Let
+\[
+\begin{aligned}
+B&=\operatorname{amplifier}(A,W,Q,n),\\
+G&=\operatorname{leading}(B,3n),\\
+E&=\operatorname{inputMap}(A,n),\\
+F&=\operatorname{interpolation}(A,n,k),\\
+S&=\operatorname{leading}(A,n)-\operatorname{rectangle}(A,n,k)F.
+\end{aligned}
+\]
+With rows grouped into blocks of sizes \(3n,k\) and columns into blocks of sizes \(3n,n\),
+\[
+\operatorname{interpolation}(B,4n,3n+k)=
+\begin{pmatrix}I&G^{-1}ES\\0&F\end{pmatrix}.
+\]
+
+%% Transfer.Design.raw_selected 0773af67e01eb75d
+Let \(D\in\operatorname{Design}(b,h,r,m,N)\), let \(\pi\) permute \(\{0,\ldots,b-1\}\), and let \(i=(i_1,i_2)\in\operatorname{Location}(b,h,r)\) and \(z\in\operatorname{Axis}(h,r)\). Then
+\[
+\operatorname{raw}(D,\pi,i,\operatorname{locate}(D,z))
+=D.K(i_1,\pi(\operatorname{slot}(z)))\,\operatorname{selected}(D,i_2,z).
+\]
+
+%% Transfer.Design.nameOf c953e5bce9803f40
+For \(D\in\operatorname{Design}(b,h,r,m,N)\) and \(0\le v<b\), define
+\[
+\operatorname{nameOf}(D,v)=\operatorname{tag}((h,D.\operatorname{col}(D.j_0)),v).
+\]
+
+%% Transfer.pointRows 813061cfce60fe9a
+For \(m\le q\) and \(0<q\), \(\operatorname{pointRows}\) is the injection \(i\mapsto i\) from \(\{0,\ldots,m-1\}\) into \(\{0,\ldots,q^2-1\}\).
+
+%% Transfer.pointCols e5be0b675b0df829
+For \(m\le q\) and \(0<q\), \(\operatorname{pointCols}\) is the injection \(i\mapsto qi\) from \(\{0,\ldots,m-1\}\) into \(\{0,\ldots,q^2-1\}\).
+
+%% Transfer.Design.locate cd5b239817cfd49e
+For \(D\in\operatorname{Design}(b,h,r,m,N)\) and \(z\in\operatorname{Axis}(h,r)\), define
+\[
+\operatorname{locate}(D,z)=(\operatorname{slot}(z),z).
+\]
+
+%% Transfer.order_axis c5d0d30e49500daa
+Suppose \(N=b(h+1)r\) and \(hr+m\le N\). Let \(X\) inject \(\{0,\ldots,m-1\}\) into \(\{0,\ldots,r-1\}\), let \(f\) inject \(\operatorname{Axis}(h,r)\) into \(\operatorname{Location}(b,h,r)\), and let \(o\in\operatorname{Location}(b,h,r)\).
+
+There exists a bijection \(p\) from \(\{0,\ldots,N-1\}\) onto \(\operatorname{Location}(b,h,r)\) satisfying
+\[
+\begin{aligned}
+p(i)&=f(\operatorname{prep}(i)) &&(0\le i<hr),\\
+p(hr+i)&=f(h,X(i)) &&(0\le i<m).
+\end{aligned}
+\]
+
+%% Transfer.Layout 4e72db06e7f3fcd4
+For \(D\in\operatorname{Design}(b,h,r,m,N)\), a layout consists of two bijections \(R,C\) from \(\{0,\ldots,N-1\}\) onto \(\operatorname{Location}(b,h,r)\) satisfying, for \(0\le t<hr\),
+\[
+R(t)=(D.o,\operatorname{prep}(t)),\qquad
+C(t)=\operatorname{locate}(D,\operatorname{prep}(t)),
+\]
+and for \(0\le i<m\),
+\[
+\begin{aligned}
+R(hr+i)&=(D.o,(h,D.\operatorname{row}(i))),\\
+C(hr+i)&=\operatorname{locate}(D,(h,D.\operatorname{col}(i))).
+\end{aligned}
+\]
+
+%% Transfer.tag 0ccd0a5e3b4dac1e
+Suppose \((h+1)r\le b\). For \(z\in\operatorname{Axis}(h,r)\) and \(0\le v<b\), define
+\[
+\operatorname{tag}(z,v)=\begin{cases}
+(\lfloor v/r\rfloor,v\bmod r)&v<(h+1)r,\\
+z&\text{otherwise}.
+\end{cases}
+\]
+
+%% Transfer.Design.nameOf_slot b6af4aa718435ed3
+For \(D\in\operatorname{Design}(b,h,r,m,N)\) and every \(z\in\operatorname{Axis}(h,r)\),
+\[
+\operatorname{nameOf}(D,\operatorname{slot}(z))=z.
+\]
+
+%% Transfer.innerSign 2bda8a73d2d43a1f
+For \(a,h,r,j\in\mathbb N\), define
+\[
+\operatorname{innerSign}(a,h,r,j)=
+\begin{cases}
+\operatorname{sylvester}(a,h,\lfloor j/r\rfloor)&j<(h+1)r,\\
+1&\text{otherwise}.
+\end{cases}
+\]
+
+%% Transfer.labelLookup 928d60fa63184ca0
+For an injection \(f\) from \(J\) into \(F\) and \(z\in F\), \(\operatorname{labelLookup}(f,z)\) returns the unique \(j\in J\) satisfying \(f(j)=z\) if such a \(j\) exists, and no value otherwise.
+
+%% Transfer.startList d15469610c1e4f5f
+For an injection \(X\) from \(\{0,\ldots,m-1\}\) into \(\{0,\ldots,r-1\}\), the injection \(\operatorname{startList}(X)\) into \(\operatorname{Axis}(h,r)\) is given by
+\[
+\begin{aligned}
+i&\mapsto\operatorname{prep}(i) &&(0\le i<hr),\\
+hr+i&\mapsto(h,X(i)) &&(0\le i<m).
+\end{aligned}
+\]
+
+%% Transfer.Layout.planted 3e2ebc21c6e6a9a4
+For \(D\in\operatorname{Design}(b,h,r,m,N)\) and \(0\le i<m\), the planted index is \(hr+i\).
+
+%% Transfer.Layout.remaining fc8cb8c6bddce4de
+For \(i\in\mathbb N\) with \(i+hr<N\), define \(\operatorname{remaining}(i)=hr+i\).
+
+%% firstGroup f4758e4458bc8810
+For \(n\in\mathbb N\), \(\operatorname{firstGroup}(n)\) is the injection \(i\mapsto i\) from \(\{0,\ldots,n-1\}\) into \(\{0,\ldots,4n-1\}\).
+
+%% lastGroup da5f15e5b5819b2b
+For \(n\in\mathbb N\), \(\operatorname{lastGroup}(n)\) is the injection \(i\mapsto3n+i\) from \(\{0,\ldots,n-1\}\) into \(\{0,\ldots,4n-1\}\).
+
+%% Transfer.prep 7d4d3be472569a23
+For \(0\le t<hr\), define \(\operatorname{prep}(t)=(\lfloor t/r\rfloor,t\bmod r)\).
+
+%% Transfer.slot 91f8ca37dbad351f
+Suppose \((h+1)r\le b\). For \((i,j)\in\operatorname{Axis}(h,r)\), define \(\operatorname{slot}(i,j)=ri+j\).
+
+%% SU.dual_cut cc5ff2e82c21c07b
+Let \(U\in\operatorname{O}(n)\), \(I\in\operatorname{Indices}(n)\) and \(D\in\operatorname{Indices}(m)\). Let \(\kappa\) be an injection from \(\{0,\ldots,m-1\}\) into \(\{0,\ldots,n-1\}\). Suppose \(0\le k<m\) and \(z\in\mathbb R^I\) satisfy, for all \(0\le j<m\),
+\[
+\sum_{i\in I}z(i)U(i,\kappa(j))=\begin{cases}1&k=j,\\0&k\ne j.\end{cases}
+\]
+Then for all \(a\in\mathbb R^{\kappa(D)}\),
+\[
+z\cdot(\operatorname{cut}(I,\kappa(D),U)a)=
+\begin{cases}a(\kappa(k))&\kappa(k)\in\kappa(D),\\0&\text{otherwise}.\end{cases}
+\]
+
+%% late_left 2f489e4a8529c012
+Let \(n,k\in\mathbb N\) with \(0<n\) and \(k\le n\), and let \(A,W,Q\) be matrices. For \(B=\operatorname{amplifier}(A,W,Q,n)\) and \(M=\operatorname{beta}(n)\operatorname{leading}(W,n)^{\mathsf T}\),
+\[
+\operatorname{lowerBorder}(B,3n,k)
+=M_{\{0,\ldots,k-1\},\,\{0,\ldots,n-1\}}\,
+\operatorname{selector}(\operatorname{middleEmbedding}(n)).
+\]
+
+%% Transfer.extend_outer_prefix 1d5881223f0280a4
+Let \(X\) be a finite nonempty set with \(|X|=N\) and \(k\in\mathbb N\) with \(k\le N\). For every injection \(f\) from \(\{0,\ldots,k-1\}\) into \(X\), there exists a bijection \(e\) from \(\{0,\ldots,N-1\}\) onto \(X\) such that \(e(i)=f(i)\) for all \(0\le i<k\).
+
+%% Transfer.ones e40f90563beeb68e
+For \(m,q,b\in\mathbb N\) with \(m\le q\), \(0<q\) and \(q=2^b\), and every \(0\le i,j<m\),
+\[
+\operatorname{sylvester}(b+b,\operatorname{pointRows}(i),\operatorname{pointCols}(j))=1.
+\]
+
+%% Transfer.Layout.other_row 3e2322b7aced482e
+Let \(D\in\operatorname{Design}(b,h,r,m,N)\) and let \(R,C\) be the two bijections of a \(\operatorname{Layout}(D)\). Suppose \(m\le i<N-hr\) and the first coordinate of \(R(\operatorname{remaining}(i))\) is \(D.o\). Then there exists \(0\le x<r\) such that
+\[
+R(\operatorname{remaining}(i))=(D.o,(h,x))
+\]
+and \(x\ne D.\operatorname{row}(t)\) for all \(0\le t<m\).
+
+%% SU.layout e929f512419f6640
+For \(W,Q,D\in\operatorname{Sq}(n)\) and \(a,b\in\mathbb N\), define
+\[
+\operatorname{layout}(W,Q,D,a,b)=
+\begin{cases}
+I &(a,b)\in\{(0,0),(1,1)\},\\
+\operatorname{alpha}(n)Q^{\mathsf T} &(a,b)=(0,2),\\
+\operatorname{gammaScale}(n)D &(a,b)=(0,3),\\
+\operatorname{beta}(n)WQ^{\mathsf T} &(a,b)=(1,2),\\
+\operatorname{alpha}(n)WQ &(a,b)=(2,0),\\
+\operatorname{beta}(n)W^{\mathsf T} &(a,b)=(3,1),\\
+0 &\text{otherwise}.
+\end{cases}
+\]
+
+%% signBorder 3d8872b057a24a5a
+For a matrix \(D\), let \(B=\operatorname{signBorder}(D)\). For \(i,j\in\mathbb N\),
+\[
+B(0,j)=B(i,0)=1,\qquad B(i+1,j+1)=1-2D(i,j).
+\]
+
+%% halfGadget 21ec68ac29fc5c52
+For real sequences \(X,V\) and a matrix \(Y\), let \(B=\operatorname{halfGadget}(X,V,Y)\). Define
+\[
+B(a,b)=
+\begin{cases}
+1 &(a,b)\in\{(0,0),(0,1),(1,0),\\
+&\qquad(1,2),(2,1),(2,2)\},\\
+V(b-3)&a=2,\ b\ge3,\\
+X(a-3)&a\ge3,\ b=2,\\
+Y(a-3,b-3)&a,b\ge3,\\
+0&\text{otherwise}.
+\end{cases}
+\]
+
+%% splitCube dfa699c3a868648e
+For \(a,b\in\mathbb N\), let \(S_{a,b}=\operatorname{splitCube}(a,b)\) be the bijection from \(\operatorname{Cube}(b+a)\) to \(\operatorname{Cube}(a)\times\operatorname{Cube}(b)\) given by
+\[
+S_{0,b}(x)=((),x),\qquad
+S_{a+1,b}(u,x)=((u,y),z)
+\]
+where \((y,z)=S_{a,b}(x)\) in the second equation.
+
+%% walsh a74b07d9daaac71f
+On \(\operatorname{Cube}(0)\), set \(\operatorname{walsh}((),())=1\). For \(u,v\in\{0,1\}\) and \(x,y\in\operatorname{Cube}(n)\), define
+\[
+\operatorname{walsh}((u,x),(v,y))=\operatorname{W2}(u,v)\operatorname{walsh}(x,y).
+\]
+
+%% W₂ a54c636c6e7a9024
+For \(i,j\in\{0,1\}\), define \(\operatorname{W2}(i,j)=-1\) if \(i=j=1\), and \(1\) otherwise.
+
+%% splitExponent 7d33325b3636f7ed
+For \(N,d\in\mathbb N\), define
+\[
+\operatorname{splitExponent}(N,d)=\max\bigl(\{0\}\cup\{j\in\mathbb N\mid j\le d,\ (2^j)^2\le N\}\bigr).
+\]
+
+%% dyadicCeil abf927543bddebc7
+For \(n\in\mathbb N\), define
+\[
+\operatorname{dyadicCeil}(n)=
+\begin{cases}
+2^{\lfloor\log_2(n-1)\rfloor+1}&n>1,\\
+1&n\le1.
+\end{cases}
+\]
+
+%% bits_tendsto 96ce8976423c783e
+As \(n\to\infty\), \(\operatorname{bits}(n)\to\infty\).
+
+%% encoding_littleO f5dfb4a1563db07d
+As \(n\to\infty\), \(144n^2\operatorname{bits}(n)=o(\operatorname{signOrder}(n)^2)\).
+
+%% alpha_littleO a041914e80d0c22b
+As \(n\to\infty\), \(\frac{n}{\operatorname{alpha}(n)}=o(n)\).
+
+%% psiLoss_littleO 4ba349cdc0780d8f
+As \(n\to\infty\), \(\operatorname{psiLoss}(n)=o(n)\).
+
+%% Tower.order_tendsto e97445382183c941
+If \(\operatorname{Tower}(n_0,A)\), then \(\operatorname{sourceOrder}(n_0,i)\to\infty\) as \(i\to\infty\).
+
+%% Tower.psi_littleO 9802adb2404034eb
+Assume \(\operatorname{Tower}(n_0,A)\) and write \(n_i'=\operatorname{sourceOrder}(n_0,i)\). As \(i\to\infty\),
+\[
+\psi(A(i+1),n_{i+1}')=o(n_i').
+\]
+
+%% Tower.lambda_littleO a8b6fcb59af8b818
+Assume \(\operatorname{Tower}(n_0,A)\) and write \(n_i'=\operatorname{sourceOrder}(n_0,i)\). As \(i\to\infty\),
+\[
+\frac{n_i'}{\operatorname{amplifierScale}(n_i',\|\operatorname{leading}(A(i),n_i')\|)}=o(n_i').
+\]
+
+%% eventually_doubles 4bb92d00bb8f2167
+Let \(a\) be a real sequence with \(0<a(i)\) for all \(i\in\mathbb N\). If \(2a(i)\le a(i+1)\) for all sufficiently large \(i\), then \(a(i)\to\infty\) as \(i\to\infty\).
+
+%% Untransposed.psi_superpolynomial a39a60acdfa58d52
+Assume \(\operatorname{Untransposed}(n_0,A)\) and write \(n_i'=\operatorname{sourceOrder}(n_0,i)\). For every \(d\in\mathbb N\),
+\[
+\frac{\psi(A(i),n_i')}{(n_i')^d}\to\infty\quad\text{as }i\to\infty.
+\]
+
+%% Untransposed.inverse_superpolynomial 1ae4323df149fa11
+Assume \(\operatorname{Untransposed}(n_0,A)\) and write \(n_i'=\operatorname{sourceOrder}(n_0,i)\). For every \(d\in\mathbb N\),
+\[
+\frac{\operatorname{lastInverseRow}(A(i),n_i')}{(n_i')^d}\to\infty\quad\text{as }i\to\infty.
 \]
