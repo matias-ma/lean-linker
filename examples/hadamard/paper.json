@@ -1,0 +1,13 @@
+{
+  "slug": "Hadamard growth",
+  "root": ".",
+  "pdf": "paper/main.pdf",
+  "aux": "paper/main.aux",
+  "project": "lean",
+  "namespace": "HadamardQuasipoly",
+  "source": "HadamardQuasipoly/Paper.lean",
+  "index": "statements.json",
+  "kinds": {"thm": "Theorem", "lem": "Lemma", "prop": "Proposition"},
+  "aliases": {"W2": "W₂", "W2_hadamard": "W₂_hadamard"},
+  "audit": "CheckProofs.lean"
+}

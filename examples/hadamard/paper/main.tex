@@ -1,0 +1,831 @@
+\documentclass{article}
+
+\usepackage[letterpaper,top=1in,bottom=1in,left=1in,right=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx,needspace}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cleveref}
+\usepackage{xcolor}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{lemma}{Lemma}{Lemmas}
+
+\newcommand{\RR}{\mathbb{R}}
+\hypersetup{pdftitle={Growth in Completely Pivoted Hadamard Matrices},pdfauthor={Matias Andia}}
+\DeclareTextSymbolDefault{\textasteriskcentered}{OMS}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=4000
+\widowpenalty=4000
+\displaywidowpenalty=4000
+
+\title{Growth Factor of Completely Pivoted Hadamard Matrices}
+\author{Matias Andia\thanks{Department of Mathematics, Princeton University,
+    Princeton, NJ. \texttt{mati@princeton.edu}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+    We show that the largest growth factor among completely pivoted Hadamard matrices of order $N$ is $N^{\Theta(\log N)}$ as $N$ tends to infinity through orders of the form $N=h2^d$, where $h$ is a Hadamard order and $2^d\ge h$. This matches the asymptotic behavior established by Shah and Urschel for Gaussian elimination with complete pivoting on arbitrary real matrices. We adapt a result of Edelman and Urschel to transfer growth from real matrices to sign matrices and give a construction to transfer it from sign matrices to Hadamard matrices.
+\end{abstract}
+
+\section{Introduction}\label{sec:introduction}
+
+In solving a system of linear equations $Ax=b$ by Gaussian elimination, one can encounter entries substantially larger in magnitude than those of $A$. The extent of this growth plays an important role in bounding the effect of rounding errors~\cite{Wilkinson}. Of particular interest are \emph{Hadamard matrices}, i.e.\ \emph{sign matrices} $H\in\{\pm1\}^{N\times N}$ satisfying $HH^\top=NI$. Despite being perfectly conditioned, they exhibit considerable growth even under \emph{complete pivoting}, where each pivot has maximum magnitude in the current Schur complement.
+
+We say that a nonsingular matrix $A\in\RR^{n\times n}$ is \emph{completely pivoted} (CP) if complete pivoting requires no row or column interchanges. The \emph{growth factor} is the largest entry magnitude encountered during elimination divided by the largest entry magnitude of the original matrix. Thus, if $p_k(A)$ denotes the magnitude of the $k$-th pivot, the growth factor of a CP matrix is
+\[
+    g(A)=\frac{\max_{1\le k\le n}p_k(A)}{\|A\|_{\max}},\qquad \|A\|_{\max}:=\max_{i,j}|A_{ij}|.
+\]
+
+For a CP Hadamard matrix $H$ of order $N$, the bottom right entry of $H^{-1}=H^\top/N$ is the reciprocal of the last pivot, implying $p_N(H)=N$ and therefore $g(H)\ge N$~\cite[Theorem~2.4]{Cryer}.
+
+In 1968, Cryer conjectured that if $A$ is CP, then $g(A)\le n$, with equality precisely when $A$ is Hadamard~\cite[Conjecture~5.1]{Cryer}. In 1992, Edelman~\cite{Edelman} disproved the inequality in exact arithmetic by perturbing an order 13 matrix for which Gould~\cite{Gould} had observed growth exceeding its order in floating-point arithmetic.
+
+For CP Hadamard matrices, equality holds for $N\le16$~\cite{DP,EM,KM}. However, in~\cite{Andia} we found a CP Hadamard matrix of order $4096$ with growth factor $(9/8)4096$, disproving the conjectured equality.
+
+We call $N$ a \emph{Hadamard order} if a Hadamard matrix of order $N$ exists and for each such $N$, we define
+\[
+    \Gamma_{\mathrm{Had}}(N):=\max\{g(H):H\text{ is a CP Hadamard matrix of order }N\}.
+\]
+The example of order $4096$ gives $\Gamma_{\mathrm{Had}}(N)\ge(9/8)N$ for every $N=2^d$ with $d\ge12$~\cite[Corollary~1]{Andia}.
+
+Shah and Urschel recently showed that the largest growth factor among CP real matrices of order $n$ is $n^{\Theta(\log n)}$~\cite[Theorem~7.12]{SU}. A result of Edelman and Urschel then gives the same bound for sign matrices~\cite[Theorem~3.3]{EU}. In~\cite[Conjecture~1]{Andia} we conjectured that $\Gamma_{\mathrm{Had}}(N)=N^{\Theta(\log N)}$ as $N$ tends to infinity through all Hadamard orders. We prove this for the following orders.
+
+\begin{theorem}\label{thm:main}
+    There is a universal constant $C$ such that for every sufficiently large $N$ of the form $N=h2^d$, where $h$ is a Hadamard order, $d$ is a nonnegative integer, and $2^d\ge h$,
+    \[
+        \Gamma_{\mathrm{Had}}(N)\ge N^{(\log_2 N)/4096-C\log\log N}.
+    \]
+\end{theorem}
+
+Together with the upper bound of Bisain, Edelman, and Urschel~\cite{BEU}, this gives $\Gamma_{\mathrm{Had}}(N)=N^{\Theta(\log N)}$ as $N$ tends to infinity through these orders.
+
+The idea of the proof is to start with a CP sign matrix $T$ of order $m$ with large growth and embed it in a CP Hadamard matrix $H$. Simply making $T$ the leading block of $H$ does not suffice, since during elimination an entry outside $T$ may grow faster than those within it.
+
+In \Cref{sec:transfer}, we plant $T$ in $H$ immediately after a leading block $P$. For each column $t_j$ of $T$, we arrange that eliminating $P$ adds together $s$ columns of $H$ that agree with $t_j$ on the rows of $T$, leaving $sT$ as the leading block of the Schur complement. We show that for some permutation of the columns of an auxiliary Hadamard matrix, the sums on the rows below $T$ are small enough that the next $m$ pivots are those of $sT$, giving $g(H)\ge sg(T)$.
+
+If $g(T)=m^{\Theta(\log m)}$, this gives the desired growth in $H$, provided that $N$ is bounded by a polynomial in $m$. To ensure complete pivoting, we require $s\ge16m^2\psi(T)^2\log(2N)$, where $\psi(T)$ compares the norm of the inverse of each leading block of $T$ with the magnitude of the next pivot. Since $N\ge s$, we additionally need a polynomial bound on $\psi(T)$.
+
+In \Cref{sec:encoding}, we adapt the construction of Edelman and Urschel to obtain such a $T$ from a CP real matrix $A$ of order $n$ with large growth and $\psi(A)\le n$. In \Cref{sec:proof}, we show that transposing the input at each step of Shah and Urschel's construction gives $\psi(A)\le n$ while retaining their lower bound on $g(A)$.
+
+For each sufficiently large $N$ as in \Cref{thm:main}, we choose $n$ so that
+\[
+    g(H)\ge sg(T)\ge g(A),\qquad \log_2 n=\frac1{16}\log_2 N+\mathcal{O}(\log\log N).
+\]
+Since the leading term in the lower bound on $\log_2 g(A)$ is $(\log_2 n)^2/16$, this gives the constant $4096=16\cdot16^2$ in \Cref{thm:main}.
+
+A Lean verification of \Cref{thm:main}, following the argument presented in this paper, is available at \url{https://github.com/matias-ma/ai-math/tree/main/hadamard_quasipolynomial}.
+
+\subsection{Notation}\label{sec:notation}
+
+We write $\|\cdot\|$ for the Euclidean norm of a vector and the spectral norm of a matrix. For vectors, $\|\cdot\|_1$ and $\|\cdot\|_\infty$ denote the sum and maximum of the absolute values of the entries, respectively. We write $\mathbf1$ and $J$ for the all-ones vector and matrix, and $e_j$ for the $j$-th coordinate vector. The $i$-th row and $j$-th column of $A$ are denoted by $A_{i,:}$ and $A_{:,j}$, respectively.
+
+We write $A\otimes B=(A_{ij}B)_{ij}$ for the Kronecker product and use the identities $(A\otimes B)(C\otimes D)=AC\otimes BD$ and $\|A\otimes B\|=\|A\|\|B\|$. Note that the Kronecker product of two Hadamard matrices is Hadamard.
+
+For a matrix $A$ of order $n$, let $A_{[k]}:=A_{1:k,1:k}$ be its leading block of order $k$. If the first $k<n$ pivots of $A$ are nonzero, eliminating $P:=A_{[k]}$ without interchanges gives the Schur complement
+\[
+    A=\begin{pmatrix}P&X\\Y&Z\end{pmatrix}
+    \longrightarrow S:=A^{(k)}=Z-YP^{-1}X.
+\]
+The next pivot is the upper left entry of $A^{(k)}$. Thus, if $A$ is CP, then $p_{k+1}(A)=\|A^{(k)}\|_{\max}$. 
+
+For $1\le i,j\le n-k$, this gives
+\begin{equation}\label{eq:entry}
+    S_{ij}=z-r^\top P^{-1}c,\qquad z=Z_{ij},\quad c=X_{:,j},\quad r^\top=Y_{i,:}.
+\end{equation}
+Since this depends only on $P$ and the indicated row and column, we have
+\[
+    (A^{(k)})_{[j]}=(A_{[k+j]})^{(k)},\qquad 0\le j\le n-k.
+\]
+
+If $S$ is invertible, the block inverse formula gives
+\begin{equation}\label{eq:blockinverse}
+    A^{-1}
+    =\begin{pmatrix}P^{-1}&0\\0&0\end{pmatrix}
+    +\begin{pmatrix}-P^{-1}X\\I\end{pmatrix}S^{-1}\begin{pmatrix}-YP^{-1}&I\end{pmatrix}.
+\end{equation}
+In particular, the bottom right block of $A^{-1}$ is $S^{-1}$ and the two outer factors in the second term have norms $\sqrt{1+\|P^{-1}X\|^2}$ and $\sqrt{1+\|YP^{-1}\|^2}$, respectively.
+
+\section{From sign matrices to Hadamard matrices}\label{sec:transfer}
+
+Suppose that a CP sign matrix $T$ of order $m$ is the leading block of a matrix with entries in $[-1,1]$. After $k<m$ elimination steps without interchanges, the remaining matrix has leading block $T^{(k)}$. Since $T$ is CP, its next pivot has magnitude $p_{k+1}(T)$ and is maximal in this block. However, it need not be a complete pivot in the full matrix. For an entry outside $T^{(k)}$, \eqref{eq:entry} gives only
+\[
+    |z-r^\top T_{[k]}^{-1}c|\le 1+k\|T_{[k]}^{-1}\|.
+\]
+To compare this bound with the next pivot, we define, for any CP matrix $A$ of order $n$,
+\begin{equation}\label{eq:psi}
+    \psi(A):=\max_{0\le k<n}\frac{1+\|A_{[k]}^{-1}\|}{p_{k+1}(A)}.
+\end{equation}
+Since $k<m$, this gives $1+k\|T_{[k]}^{-1}\|\le m\psi(T)p_{k+1}(T)$. If $\|A\|_{\max}=1$, the term for $k=0$ gives $\psi(A)\ge1$.
+
+So far, we have considered what happens when elimination begins in $T$. In the Hadamard matrix $H$ we will construct, elimination begins in the leading block $P$ preceding $T$. We arrange it so that eliminating $P$ replaces $T$ with $sT$, as shown in~\Cref{fig:schur}, and that the next $m$ pivots of $H$ are those of $sT$.
+
+\begin{proposition}\label{prop:transfer}
+    Let $T$ be a CP sign matrix of order $m$. Let $s$ and $q$ be powers of two with $q\ge m$, let $K$ be a Hadamard matrix of order $b\ge sq^2$, and put $N=bsq^2$. If
+    \begin{equation}\label{eq:s}
+        s\ge16m^2\psi(T)^2\log(2N),
+    \end{equation}
+    then there is a CP Hadamard matrix $H$ of order $N$ such that $H^{((s-1)q^2)}$ has leading block $sT$ and the next $m$ pivots of $H$ are those of $sT$. In particular, $g(H)\ge sg(T)$.
+\end{proposition}
+
+To prove \Cref{prop:transfer}, we must check that the pivots used to eliminate $P$ are complete in $H$ and that the pivots of $sT$ are complete in the resulting Schur complement. We begin with the latter, since this tells us what to require in the construction of $H$.
+
+\subsection{The pivots of \texorpdfstring{$sT$}{sT}}\label{sec:magnification}
+
+If $Mm\psi(T)\le s$, then bounding the magnitudes of the entries outside $sT$ by $M$ ensures that the pivots of $sT$ remain complete. In our construction, however, some entries outside $sT$ on the first $m$ rows have magnitude as large as $s$. The following lemma shows that we can allow such entries provided the columns containing them have a suitable representation in terms of the columns of $T$.
+
+\begin{lemma}\label{lem:compare}
+    Let $T$ be a CP sign matrix of order $m$ and let $s,M>0$ satisfy $Mm\psi(T)\le s$. Suppose that $S$ is a square matrix with leading block $sT$ and that
+    \begin{enumerate}
+        \item each column of $S$, restricted to the first $m$ rows, either has entries of magnitude at most $M$ or equals $T\xi$ for some $\xi\in\RR^m$ with $\|\xi\|_1\le s$,
+        \item every entry below the first $m$ rows has magnitude at most $M$.
+    \end{enumerate}
+    Then the first $m$ steps of elimination on $S$ without interchanges use complete pivots of magnitudes $sp_1(T),\dots,sp_m(T)$.
+\end{lemma}
+
+\begin{proof}
+    Let $0\le k<m$. After $k$ steps the diagonal pivot has magnitude $sp_{k+1}(T)$, so we must show that no entry of $S^{(k)}$ is larger. An entry of $S^{(k)}$ in row $i$ and column $j$ of $S$ equals $z-r^\top T_{[k]}^{-1}c/s$, where $z=S_{ij}$, and $r^\top$ and $c$ are the first $k$ entries of row $i$ and column $j$ of $S$, respectively.
+
+    Suppose first that $i\le m$ and that column $j$ restricted to the first $m$ rows equals $T\xi$ for some $\xi\in\RR^m$ with $\|\xi\|_1\le s$. On these rows, elimination sends the first $k$ columns of $T$ to zero and the others to the columns of $T^{(k)}$. By linearity, the first $m-k$ entries of the resulting column form the vector $T^{(k)}\xi_{k+1:m}$, whose entries are bounded by $\|T^{(k)}\|_{\max}\|\xi\|_1\le sp_{k+1}(T)$.
+
+    In every other case $|z|\le M$ and $\|r\|_\infty\|c\|_\infty\le sM$. Indeed, if $i>m$ then $\|r\|_\infty\le M$ by the second assumption, while $\|c\|_\infty\le s$ in either case of the first assumption, because the entries of $T\xi$ are bounded by $\|\xi\|_1\le s$ and $M\le s$. If $i\le m$ then $r$ is part of a row of $sT$, so $\|r\|_\infty\le s$, and $\|c\|_\infty\le M$. Since $\|r\|\|c\|\le k\|r\|_\infty\|c\|_\infty$, the entry is bounded by
+    \[
+        M+kM\|T_{[k]}^{-1}\|\le Mm\psi(T)p_{k+1}(T)\le sp_{k+1}(T).
+        \qedhere
+    \]
+\end{proof}
+
+\subsection{The first pivots}\label{sec:sylvester}
+
+We begin the construction of $H$ with the leading block $P$ that precedes $T$. We want to guarantee that the pivots used to eliminate $P$ are complete before we choose the signs in the rows below $P$.
+
+For a power of two $n$, let $W_n$ be the Sylvester Hadamard matrix of order $n$, defined by
+\[
+    W_1=(1),\qquad W_{2n}=\begin{pmatrix}W_n&W_n\\ W_n&-W_n\end{pmatrix}=W_2\otimes W_n.
+\]
+Its first row and column are ones, and $W_a\otimes W_b=W_{ab}$ for powers of two $a,b$.
+
+A result of Tornheim, given in~\cite[Proposition~2.10]{PM}, implies that $W_n$ is CP. Suppose we place its leading block of order $k<n$ in the upper left corner of a larger sign matrix. This fixes the first $k$ pivots, but they need not remain complete. The following lemma shows that they do if each column to the right of the block begins with the first $k$ entries of some column of $W_n$. The same holds after row and column sign changes in $W_n$.
+
+\begin{lemma}\label{lem:walsh}
+    Let $n$ be a power of two and let $D_1,D_2$ be diagonal matrices of order $n$ with diagonal entries $\pm1$. Set $W:=D_1W_nD_2$, so that $W$ is obtained from $W_n$ by row and column sign changes. Suppose that $0\le k\le n$ and $X$ is a square matrix of order $N\ge k$ with entries in $[-1,1]$ such that
+    \[
+        X_{[k]}=W_{[k]},\qquad
+        X_{1:k,j}\in\{0,\pm W_{1:k,1},\dots,\pm W_{1:k,n}\}\quad(k<j\le N).
+    \]
+    Then the first $k$ steps of elimination on $X$ without interchanges use complete pivots.
+\end{lemma}
+
+\begin{proof}
+    Without loss of generality, take $D_1=D_2=I$, since we may undo the sign changes on the first $k$ rows and columns of $X$ without changing the magnitudes of the entries in any Schur complement. The result is immediate for $W_1$. Suppose it holds for $W_n$ and consider $W_{2n}$. If $k\le n$, the result follows by induction since the first $n$ rows of $W_{2n}$ consist of two copies of $W_n$.
+
+    If $k>n$, then $X_{[n]}=W_n$ and the first $n$ entries of every column of $X$ are either all zero or agree up to sign with a column of $W_n$. Thus, the inductive hypothesis applies to $X$ with $k$ replaced by $n$, so the first $n$ pivots are complete in the entire matrix $X$. To clear the first $n$ entries of each remaining column of $X$, we either do nothing or subtract a signed copy of one of the first $n$ columns, implying that $-X^{(n)}/2$ has entries in $[-1,1]$. 
+    
+    To apply the inductive hypothesis to $-X^{(n)}/2$, note that its leading block is $(W_n)_{[k-n]}$ since eliminating $W_n$ in $W_{2n}$ leaves $-2W_n$. If the first $k$ entries of column $j>n$ of $X$ are zero or agree up to sign with a column from the first half of $W_{2n}$, elimination leaves zeros in rows $n+1,\dots,k$. Otherwise, for some signed column $w$ of $W_n$, clearing the first $n$ entries gives
+    \[
+        \begin{pmatrix}w\\-w_{1:k-n}\end{pmatrix}
+        -\begin{pmatrix}w\\w_{1:k-n}\end{pmatrix}
+        =\begin{pmatrix}0\\-2w_{1:k-n}\end{pmatrix}.
+    \]
+    Thus, induction gives $k-n$ complete pivots of $-X^{(n)}/2$ and, since scaling preserves complete pivoting, $k$ complete pivots of $X$.
+\end{proof}
+
+\subsection{The construction}\label{sec:construction}
+
+Fix $T,s,q,K$ as in \Cref{prop:transfer}. We will arrange $H$ so that its first $(s-1)q^2$ rows and columns, which we call \emph{preparatory}, form the leading block $P$, and the next $m$, which we call \emph{planted}, form $T$.
+
+For each column $t_j$ of $T$, we want $s-1$ preparatory columns that agree with $t_j$ on the planted rows and that, together with the $j$-th planted column, sum to zero on the preparatory rows (see \Cref{fig:blockrow}). We will see in \Cref{sec:schur} that eliminating $P$ then leaves $sT$ as the leading block of the Schur complement.
+
+To make the sum vanish on the preparatory rows, multiply each column of $W_s$ by its last entry. The resulting matrix $\widehat W_s=(\widehat w_{ea})$ is still Hadamard and its last row consists of ones. Thus orthogonality to the last row gives
+\begin{equation}\label{eq:zerosum}
+    \sum_{a=1}^{s}\widehat w_{ea}=0,\qquad e<s.
+\end{equation}
+With $W_{q^2}=(w_{xy})$, let
+\[
+    W:=\widehat W_s\otimes W_{q^2},\qquad W_{(e,x),(a,y)}=\widehat w_{ea}w_{xy},
+\]
+where we order the rows and columns lexicographically, with $1\le e,a\le s$ and $1\le x,y\le q^2$. For each $y$, the $s$ columns $(a,y)$ of $W$ sum to zero on the rows with $e<s$. We take $P:=W_{[(s-1)q^2]}$.
+
+\begin{figure}[!htbp]
+    \centering
+    % H in elimination order, with the s columns for one fixed j.
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small,inner sep=1.5pt,
+        group/.style={decorate,decoration={brace,mirror,amplitude=3.3pt}}]
+        \fill[gray!40] (0,2.18) rectangle (5.8,3.96);
+        \fill[gray!40] (5.8,1.24) rectangle (8.05,2.18);
+        \draw (0,0) rectangle (9.62,3.96);
+        \draw (0,2.18) -- (9.62,2.18) (0,1.24) -- (9.62,1.24);
+        \draw (5.8,0) -- (5.8,3.96) (8.05,0) -- (8.05,3.96);
+        \foreach \xx/\a/\bandcolor in {0.72/1/white,2.15/2/white,5.06/{s-1}/white,7.34/s/gray!40}{
+            \draw[line width=1.4pt] (\xx,0) -- (\xx,3.96);
+            \node at (\xx,4.31) {$f_{\a,y_j}$};
+            \node[fill=\bandcolor,inner sep=2pt] at (\xx,1.71) {$t_j$};
+        }
+        \node at (3.55,4.31) {$\cdots$};
+        \node at (3.55,1.71) {$\cdots$};
+        \node[font=\large] at (3.55,3.07) {$P$};
+        \node[font=\large] at (6.40,1.71) {$T$};
+        \node[left=4pt,font=\large] at (0,4.31) {$H$};
+        \node[left=4pt,align=right] at (0,3.07) {preparatory\\rows};
+        \node[left=4pt] at (0,1.71) {planted rows};
+        \node[left=4pt] at (0,.62) {other rows};
+        \draw[group] (0,-.10) -- (5.8,-.10) node[midway,below=5pt] {preparatory columns};
+        \draw[group] (5.83,-.10) -- (8.02,-.10) node[midway,below=5pt,align=center] {planted\\columns};
+        \draw[group] (8.08,-.10) -- (9.62,-.10) node[midway,below=5pt,align=center] {other\\columns};
+        % Sum of the marked columns
+        \draw[->,thick] (9.81,1.71) -- (11.41,1.71)
+            node[midway,above=3pt,align=center,font=\footnotesize] {add marked\\columns};
+        \fill[gray!40] (11.6,1.24) rectangle (12.56,2.18);
+        \draw (11.6,0) rectangle (12.56,3.96);
+        \draw (11.6,2.18) -- (12.56,2.18) (11.6,1.24) -- (12.56,1.24);
+        \node at (12.08,4.31) {$\sum_{a=1}^{s}f_{a,y_j}$};
+        \node[font=\large] at (12.08,3.07) {$0$};
+        \node[font=\large] at (12.08,1.71) {$st_j$};
+        \node at (12.08,.62) {$\ast$};
+    \end{tikzpicture}
+    \caption{For a fixed $j$, the thick lines mark $s-1$ preparatory columns and the $j$-th planted column of $H$. Their sum vanishes on the preparatory rows, so eliminating $P$ adds the first $s-1$ marked columns to the last. On the planted rows this replaces $t_j$ by $st_j$.}
+    \label{fig:blockrow}
+\end{figure}
+
+Since we can obtain any column $t_j$ from a column of ones by changing row signs, we first look for $s$ copies of an $m\times m$ submatrix of ones in $W$. We use the first $m$ rows of the last block row of $W$, namely rows $(s,1),\ldots,(s,m)$, since these lie immediately below $P$. Since the last row of $\widehat W_s$ consists of ones, the last block row of $W$ is
+\[
+    \begin{pmatrix}W_{q^2}&W_{q^2}&\cdots&W_{q^2}\end{pmatrix},
+\]
+so it suffices to find $m$ columns of $W_{q^2}$ whose first $m$ entries are all ones.
+
+The first block row of $W_{q^2}=W_q\otimes W_q$ is simply $q$ copies of $W_q$. Taking the first column of each copy gives a $q\times q$ submatrix of ones, whose leading block of order $m\le q$ is the desired $m\times m$ submatrix. That is, writing $x_i=(1,i)$ and $y_j=(j,1)$ for row and column indices of this submatrix of $W_{q^2}$, we have
+\begin{equation}\label{eq:ones}
+    w_{x_iy_j}=(W_q)_{1j}(W_q)_{i1}=1,\qquad 1\le i,j\le m.
+\end{equation}
+
+Fix $j$. Multiplying each row $(s,x_i)$ of $W$ by $T_{ij}$ makes the $s$ columns $(a,y_j)$ agree with $t_j$ on these rows, but it also does so for the columns $(a,y_{j'})$ for every $j'\ne j$. We will therefore construct $H$ from copies of $W$ whose row signs we can choose independently.
+
+\Needspace{8\baselineskip}
+To do this, consider $K\otimes W$, where $K$ is a Hadamard matrix of order $b\ge sq^2\ge sm$. By negating columns of $K$ we may assume that $K_{1v}=1$ for all $v$, so the first block row consists of $b$ copies of $W$. We make the same row sign changes in all $b$ blocks of a given block column $v$. For $\sigma_v\in\{\pm1\}^{q^2}$, let $W^{\sigma_v}$ be $W$ with each row $(s,x)$ multiplied by $\sigma_v(x)$ and the first $(s-1)q^2$ rows unchanged. We put
+\begin{equation}\label{eq:H}
+    H:=\bigl(K_{uv}W^{\sigma_v}\bigr)_{u,v=1}^{b}
+      =(K\otimes I_{sq^2})\operatorname{diag}(W^{\sigma_1},\ldots,W^{\sigma_b}).
+\end{equation}
+For any choice of $\sigma_1,\dots,\sigma_b$, $H$ is Hadamard of order $N$. Indeed, since each $W^{\sigma_v}$ is Hadamard of order $sq^2$,
+\[
+    HH^\top
+    =(K\otimes I_{sq^2})(sq^2I_N)(K^\top\otimes I_{sq^2})
+    =sq^2(KK^\top\otimes I_{sq^2})
+    =NI_N.
+\]
+
+We index the rows and columns of $H$ by $(u,e,x)$ and $(v,a,y)$, respectively, with $1\le u,v\le b$. The preparatory rows are then $(1,e,x)$ with $e<s$. Since $x_i=(1,i)$, the next $m$ rows are the planted rows $(1,s,x_i)$, $1\le i\le m$. By~\eqref{eq:ones}, the entry of column $(v,a,y_j)$ in row $(u,s,x_i)$ is
+\[
+    H_{(u,s,x_i),(v,a,y_j)}
+    =K_{uv}\sigma_v(x_i)\widehat w_{sa}w_{x_i y_j}
+    =K_{uv}\sigma_v(x_i).
+\]
+
+Suppose we take all $s$ columns $(a,y_j)$ from the same copy $v$ of $W$ and choose $\sigma_v(x_i)=T_{ij}$ for each $i$. Then eliminating $P$ would give $st_j$ on the planted rows. However, on each row $(u,s,x_i)$ with $u\ge2$, their sum would be $sK_{uv}T_{ij}$, whose magnitude $s$ exceeds the bound $M:=1+\sqrt{8s\log(2N)}$ we will use in~\Cref{lem:compare}. We will prevent this by choosing $s$ columns from distinct copies of $W$ for each $t_j$, so that the signs $K_{uv}$ can cancel.
+
+Since the row sign changes leave the preparatory rows unchanged, column $(v,a,y)$ of $H$ agrees on these rows with column $(a,y)$ of $W$ for every $v$. Because $b\ge sq^2$, we may use the $sq^2$ pairs $(a,y)$ to label distinct block columns of $H$. We write $f_{a,y}$ for the column $(a,y)$ of the block column with the same label. The preparatory columns are the $f_{a,y}$ with $a<s$, and the planted columns are $f_{s,y_j}$ for $1\le j\le m$. For each $j$, the $s$ columns $f_{1,y_j},\dots,f_{s,y_j}$ come from distinct block columns of $H$ and, by~\eqref{eq:zerosum}, sum to zero on the preparatory rows (see~\Cref{fig:blockrow}).
+
+For each $j$, we choose $\sigma_{(a,y_j)}(x_i)=T_{ij}$ for all $a$ and $i$, so that the $s$ columns agree with $t_j$ on the planted rows. In each block row $u$, the sum of these $s$ columns on the $m$ rows $(u,s,x_i)$ is
+\[
+    \biggl(\sum_{a=1}^s K_{u,(a,y_j)}\biggr)t_j.
+\]
+For $u=1$ these are the planted rows and the sum is $st_j$, as desired. For $u\ge2$, we will show in \Cref{sec:placement} that a suitable permutation of the columns of $K$ gives enough cancellation among the signs to obtain the bound $M$. Such a permutation leaves the preparatory and planted rows of $H$ unchanged.
+
+To apply \Cref{lem:compare} to the other $b-1$ columns $(v,s,y_j)$ after eliminating $P$, we want $\bigl(\sigma_v(x_i)\bigr)_{i=1}^m$ to be a column of $T$ or its negative for every $v$. We also want the signs $\sigma_{(a,y)}(x)$, with $(x,y)$ not one of the pairs $(x_i,y_j)$, to alternate with $a$, so that their sum over $a<s$ has magnitude at most $1$. To achieve both, we set
+\begin{equation}\label{eq:signs}
+    \sigma_{(a,y)}(x):=
+    \begin{cases}
+        (-1)^aT_{i1}, & x=x_i\text{ and }y\notin\{y_1,\dots,y_m\},\\
+        (-1)^a, & x\notin\{x_1,\dots,x_m\}.
+    \end{cases}
+\end{equation}
+For the $b-sq^2$ unlabelled block columns, we take $\sigma_v=\sigma_{(s,y_1)}$.
+
+We now move the preparatory columns $f_{a,y}$, $a<s$, to the front in lexicographic order of $(a,y)$, followed by the planted columns $f_{s,y_j}$ in order of $j$ (see \Cref{fig:blockrow}). This makes $P$ the leading block of $H$, followed by $T$. We continue to index the columns of $H$ by their original triples $(v,a,y)$. Since $W$ is obtained from $W_{sq^2}$ by column sign changes and every column of $H$ agrees on the preparatory rows with a column of $W$, \Cref{lem:walsh} gives the first $(s-1)q^2$ complete pivots of $H$ for every permutation of the columns of $K$.
+
+\subsection{The Schur complement}\label{sec:schur}
+We now compute $S:=H^{((s-1)q^2)}$, the Schur complement of $P$ in $H$ (see~\Cref{fig:schur}). Consider a non-preparatory column $h$ of $H$, indexed by $(v,a,y)$. By construction, $h$ and $f_{a,y}$ agree on the preparatory rows. To eliminate these entries, we distinguish two cases.
+\begin{enumerate}
+    \item If $a<s$, then $f_{a,y}$ is itself a preparatory column. Subtracting $f_{a,y}$ from $h$ therefore clears the entries of $h$ on the preparatory rows.
+    \item If $a=s$, then $f_{s,y}$ is not a preparatory column. By~\eqref{eq:zerosum}, the $s$ columns $f_{1,y},\dots,f_{s,y}$ sum to zero on the preparatory rows. Since $h$ agrees with $f_{s,y}$ on these rows, we add $\bar f_y:=f_{1,y}+\cdots+f_{s-1,y}$ to $h$.
+\end{enumerate}
+Since $P$ is invertible, the combinations of preparatory columns used above to clear these entries are unique. In either case, we obtain the corresponding column of $S$ by deleting the first $(s-1)q^2$ entries of the resulting column, which are now zero.
+
+\begin{figure}[!htbp]
+    \centering
+    \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+        % H in elimination order
+        \begin{scope}
+            \fill[gray!40] (0,3.1) rectangle (2.6,5);
+            \fill[gray!12] (2.6,3.1) rectangle (6.2,5);
+            \fill[gray!40] (2.6,2.4) rectangle (3.5,3.1);
+            \draw (0,0) rectangle (6.2,5);
+            \draw (0,3.1) -- (6.2,3.1);
+            \draw (0,2.4) -- (6.2,2.4);
+            \draw (0,1.8) -- (6.2,1.8);
+            \draw (2.6,0) -- (2.6,5);
+            \draw (3.5,2.4) -- (3.5,3.1);
+            \node at (1.3,4.05) {$P$};
+            \node[align=center] at (4.4,4.05) {restricted\\columns of $W$};
+            \node at (3.05,2.75) {$T$};
+            \node at (1.3,2.75) {$\pm1$};
+            \node at (4.85,2.75) {$\pm1$};
+            \node at (1.3,2.1) {$\pm1$};
+            \node at (4.4,2.1) {$\pm1$};
+            \node at (1.3,1.2) {$\pm1$};
+            \node at (4.4,1.2) {$\pm1$};
+            \begin{scope}[column group/.style={decorate,decoration={brace,amplitude=3.3pt}},
+                          group label/.style={midway,above=4pt,text depth=3.5pt}]
+                \draw[column group] (0,5.10) -- (2.57,5.10) node[group label] {$f_{a,y}$, $a<s$};
+                \draw[column group] (2.63,5.10) -- (3.47,5.10) node[group label] {$f_{s,y_j}$};
+                \draw[column group] (3.53,5.10) -- (6.2,5.10) node[group label] {other columns};
+            \end{scope}
+            \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (-0.12,5) -- (-0.12,3.1) node[midway,left=5pt,align=right] {preparatory\\rows};
+            \node[left] at (-0.12,2.75) {planted rows};
+            \node[left,align=right] at (-0.12,2.1) {other rows $(1,s,x)$};
+            \draw[decorate,decoration={brace,amplitude=4pt,mirror}] (-0.12,1.8) -- (-0.12,0) node[midway,left=5pt] {rows with $u\ge2$};
+        \end{scope}
+        \draw[->,thick] (6.45,1.55) -- (7.55,1.55) node[midway,above,font=\footnotesize,align=center] {eliminate\\$P$};
+        % right panel: the Schur complement
+        \begin{scope}[shift={(7.8,0)}]
+            \fill[gray!40] (0,2.4) rectangle (0.9,3.1);
+            \draw (0,0) rectangle (5.6,3.1);
+            \draw (0,2.4) -- (5.6,2.4);
+            \draw (0,1.8) -- (5.6,1.8);
+            \draw (0.9,2.4) -- (0.9,3.1);
+            \node at (0.45,2.75) {$sT$};
+            \node at (3.25,2.75) {$(s-1)t_j\pm t_{j'}$ or $|\cdot|\le2$};
+            \node at (2.8,2.1) {$|\cdot|\le2$};
+            \node at (2.8,0.9) {$|\cdot|\le M$};
+            \node[above] at (2.8,3.1) {$S=H^{((s-1)q^2)}$};
+        \end{scope}
+    \end{tikzpicture}
+    \caption{The matrix $H$ in elimination order and the Schur complement $S$ of $P$. In \Cref{sec:schur} we obtain the bounds on the first $q^2$ rows of $S$ for every permutation of the columns of $K$. In \Cref{sec:placement} we choose a permutation for which the entries in the bottom block of $S$ have magnitude at most $M=1+\sqrt{8s\log(2N)}$.}
+    \label{fig:schur}
+\end{figure}
+
+For $a<s$, each entry of $h-f_{a,y}$ is a difference of two signs and hence has magnitude at most $2$. For $a=s$, each entry of $h+\bar f_y$ is a sum of $s$ signs. In row $(1,s,x)$ this sum is
+\[
+    w_{xy}\Bigl(\sigma_v(x)+\sum_{a'<s}\sigma_{(a',y)}(x)\Bigr).
+\]
+If $x\notin\{x_1,\dots,x_m\}$ or $y\notin\{y_1,\dots,y_m\}$, the signs $\sigma_{(a',y)}(x)$ alternate with $a'$ by~\eqref{eq:signs}. Their sum has magnitude at most $1$, so the entry in this row has magnitude at most $2$.
+
+Now suppose $y=y_j$. On the planted rows, $w_{x_i y_j}=1$ and $\sigma_{(a',y_j)}(x_i)=T_{ij}$ for each $a'<s$. For $h=f_{s,y_j}$, i.e.\ $v=(s,y_j)$, we also have $\sigma_v(x_i)=T_{ij}$, so the entry in row $(1,s,x_i)$ is $sT_{ij}$. Thus the leading block of $S$ is indeed $sT$.
+
+For the other $b-1$ columns with $a=s$ and $y=y_j$, the vector $\bigl(\sigma_v(x_i)\bigr)_{i=1}^m$ is a column of $T$ or its negative. Indeed, for $v=(a',y_{j'})$ it is $t_{j'}$, and for all other $v$ it is $\pm t_1$ by~\eqref{eq:signs} and our choice for the unlabelled block columns. Writing this vector as $\pm t_{j'}$, the restriction of $h+\bar f_y$ to the planted rows is
+\[
+    (s-1)t_j\pm t_{j'}=T\xi,\qquad
+    \xi:=(s-1)e_j\pm e_{j'},\qquad
+    \|\xi\|_1\le s.
+\]
+
+\subsection{Permuting the columns of \texorpdfstring{$K$}{K}}\label{sec:placement}
+
+\begin{proof}[Proof of \Cref{prop:transfer}]
+    It remains to bound the entries of $h+\bar f_y$ in rows $(u,e,x)$ with $u\ge2$. Since $K_{1v}=1$ for every $v$, block $(u,v)$ of $H$ is $K_{uv}$ times block $(1,v)$ by construction. Thus the entry in such a row is a sign plus
+    \[
+        (\bar f_y)_{(u,e,x)}=\sum_{a'=1}^{s-1}(f_{a',y})_{(1,e,x)}K_{u,(a',y)}.
+    \]
+    When we permute the columns of $K$ in~\eqref{eq:H}, we keep the block column labels $(a,y)$ and the signs $\sigma_v$ fixed. Since the first row of $K$ consists of ones, this leaves the signs $(f_{a',y})_{(1,e,x)}$ unchanged.
+
+    We now apply a uniformly random permutation to the columns of $K$. Because row $u$ of $K$ is orthogonal to the first row, it contains $b/2$ entries of each sign. After permuting, every arrangement of these signs is equally likely or, equivalently, the row has the distribution of $b$ independent uniform signs conditioned on their sum being zero. The probability that $b$ independent uniform signs sum to zero is
+    \[
+        2^{-b}\binom{b}{b/2}
+        \ge\frac{2^{-b}}{b+1}\sum_{k=0}^b\binom{b}{k}
+        =\frac{1}{b+1}.
+    \]
+
+    Let $Z$ be the value of $(\bar f_y)_{(u,e,x)}$ after replacing row $u$ of $K$ by $b$ independent uniform signs. Since $(f_{a',y})_{(1,e,x)}$ are fixed signs, the $s-1$ summands in $Z$ are still independent uniform signs. Thus
+    \[
+        \mathbb E\bigl[e^{\theta Z}\bigr]=\prod_{\ell=1}^{s-1}\left(\frac12 e^\theta+\frac12 e^{-\theta}\right)=(\cosh\theta)^{s-1}\le e^{s\theta^2/2}.
+    \]
+    Applying Markov's inequality to $e^{\theta Z}$ and $e^{-\theta Z}$ with $\theta=t/s$ gives $\Pr(|Z|\ge t)\le 2e^{-t^2/(2s)}$.
+
+    By the bound above, conditioning on the $b$ signs summing to zero can increase this probability by at most a factor of $b+1$. Hence, for $t:=\sqrt{8s\log(2N)}$,
+    \[
+        \Pr\Bigl(\bigl|(\bar f_y)_{(u,e,x)}\bigr|\ge t\Bigr)
+        \le (b+1)\Pr(|Z|\ge t)
+        \le 2(b+1)e^{-t^2/(2s)}=\frac{2(b+1)}{(2N)^4}.
+    \]
+    Since there are fewer than $N$ rows with $u\ge2$ and $q^2\le N$ choices of $y$, summing these probabilities gives
+    \[
+        \Pr\Bigl(\max_{\substack{u\ge2\\ e,x,y}}\bigl|(\bar f_y)_{(u,e,x)}\bigr|\ge t\Bigr)
+        \le \sum_{\substack{u\ge2\\ e,x,y}}\Pr\Bigl(\bigl|(\bar f_y)_{(u,e,x)}\bigr|\ge t\Bigr)
+        \le N^2\frac{2(b+1)}{(2N)^4}\le\frac{1}{4N}<1.
+    \]
+
+    Therefore, we may fix a permutation for which all the sums have magnitude less than $t$. The entries of $h+\bar f_y$ in these rows then have magnitude at most $1+t=M$. Since $M\ge2$, we have now verified both numbered conditions of \Cref{lem:compare}. Because $m\psi(T)\ge1$ and $\log(2N)\ge1$,~\eqref{eq:s} gives $m\psi(T)\le m^2\psi(T)^2\log(2N)\le s/16$ and hence
+    \[
+        Mm\psi(T)=m\psi(T)+m\psi(T)\sqrt{8s\log(2N)}\le\frac{s}{16}+\sqrt{8s\frac{s}{16}}=\left(\frac1{16}+\frac1{\sqrt2}\right)s<s.
+    \]
+    Hence the $m$ pivots of $sT$ are complete pivots of $S$.
+
+    Since $H$ is nonsingular, we can continue complete pivoting to the end. Permuting the remaining rows and columns in advance merely permutes the corresponding rows and columns of each earlier Schur complement, leaving the pivots already chosen unchanged. In this ordering $H$ is CP and has a pivot of magnitude $s\max_k p_k(T)=sg(T)$.
+\end{proof}
+
+\section{From real matrices to sign matrices}\label{sec:encoding}
+To obtain large growth in Hadamard matrices using \Cref{prop:transfer}, we need CP sign matrices $T$ of order $m$ with large growth and with $\psi(T)$ bounded by a polynomial in $m$.
+
+Edelman and Urschel~\cite[Theorem~3.3]{EU} showed that for $m>4n(3n+1)$ the largest growth factor for CP sign matrices of order $m$ is at least that for CP real matrices of order $n$. Under the additional assumption that $\psi(A)\le n$, we adapt their construction to control $\psi(T)$ and reduce the order of the resulting sign matrix from $\mathcal{O}(n^2)$ to $\mathcal{O}(n(\log n)^2)$.
+
+\begin{proposition}\label{prop:sign}
+    Let $n$ be sufficiently large and let $\ell:=\lceil(\log_2 n)^2\rceil$. Let $A$ be a CP real matrix of order $n$ with $\|A\|_{\max}=1$ and $\psi(A)\le n$. Then there is a CP sign matrix $T$ of order
+    \[
+        m:=3(3\ell+1)n+1
+    \]
+    with $g(T)\ge g(A)$ and $\psi(T)\le m^2$.
+\end{proposition}
+
+When a pivot is tied with another entry, as happens in the matrices of \Cref{prop:real}, rounding can destroy complete pivoting. Following Shah and Urschel~\cite[Remark~7.13]{SU}, we therefore scale the rows and columns of $A$ to break ties, round the entries to $\ell$ binary digits, and let $C$ denote the resulting matrix.
+
+Unlike Edelman and Urschel, we also need to control the norms of the inverses of the proper leading blocks after rounding. The assumption $\psi(A)\le n$ allows us to obtain these bounds while rounding to only $\ell$ binary digits.
+
+\begin{lemma}\label{lem:rounding}
+    Let $n$, $\ell$, and $A$ be as in \Cref{prop:sign}. Then there is a CP matrix $C$ of order $n$ whose entries are multiples of $2^{-\ell}$ in $(-1,1]$, with $C_{11}=1$, such that
+    \[
+        p_k(C)\ge\tfrac12p_k(A)\quad(1\le k\le n),\qquad\big\|C_{[k]}^{-1}\big\|\le4\|A_{[k]}^{-1}\big\|\quad(1\le k<n).
+    \]
+    In particular, $g(C)\ge g(A)/2$ and $\psi(C)\le8\psi(A)\le8n$.
+\end{lemma}
+
+\begin{proof}
+    Since $\psi(A)\le n$, each pivot has magnitude at least $1/n$. By negating the first column if necessary, we may assume $A_{11}=1$ without changing the pivot magnitudes or the norms of the leading inverses.
+
+    Let $d_i:=1-(i-1)/(8n)$ for $1\le i\le n$ and put $B_{ij}:=d_id_jA_{ij}$. By the Schur complement formula~\eqref{eq:entry}, $B_{ij}^{(k)}=d_id_jA_{ij}^{(k)}$ for $i,j>k$, where we retain the original row and column indices. Thus, $p_i(B)=d_i^2p_i(A)$ and, since the $d_i$ are decreasing, every other entry of $B^{(i-1)}$ has magnitude at most $d_i d_{i+1}p_i(A)$ for $i<n$. Since $d_i-d_{i+1}=1/(8n)$ and $7/8\le d_n\le d_i\le1$, for $j,k\ge i$ with $(j,k)\ne(i,i)$ we have
+    \begin{equation}\label{eq:gap}
+        p_i(B)-\bigl|B^{(i-1)}_{jk}\bigr|
+        \ge d_i(d_i-d_{i+1})p_i(A)
+        \ge\frac78\cdot\frac1{8n}\cdot\frac1n=\frac{7}{64n^2}.
+    \end{equation}
+    We also have $p_i(B)\ge\tfrac34p_i(A)$ and $\|B_{[k]}^{-1}\|\le(8/7)^2\|A_{[k]}^{-1}\|$, since $(B_{[k]}^{-1})_{ij}=(A_{[k]}^{-1})_{ij}/(d_i d_j)$.
+
+    Round each entry of $B$ to a nearest multiple of $2^{-\ell}$ to obtain $C$. We have $C_{11}=1$. Every other entry of $B$ has magnitude at most $1-1/(8n)$, so, for large $n$, the entries of $C$ lie in $(-1,1]$. For $0\le k<n$ we have
+    \[
+        \|B_{[k]}^{-1}\|\le2\|A_{[k]}^{-1}\|
+        \le2\psi(A)p_{k+1}(A)\le2ng(A)=:L,\qquad
+        n^2L^2\,2^{-\ell}=o(n^{-2}),
+    \]
+    where the last estimate follows from Wilkinson's bound $g(A)\le 2\sqrt n\,n^{(\log n)/4}$~\cite{Wilkinson} and $2^{-\ell}\le 2^{-(\log_2 n)^2}=n^{-\log_2 n}$. Since $\|B_{[k]}-C_{[k]}\|\le n\,2^{-\ell}$ and $nL\,2^{-\ell}\le1/2$ for large $n$, the Neumann series gives
+    \begin{equation}\label{eq:resolvent}
+        \|C_{[k]}^{-1}\|
+        =\bigl\|\bigl(I-B_{[k]}^{-1}(B_{[k]}-C_{[k]})\bigr)^{-1}B_{[k]}^{-1}\bigr\|
+        \le\|B_{[k]}^{-1}\|\sum_{j=0}^\infty 2^{-j}
+        =2\|B_{[k]}^{-1}\|\le4\|A_{[k]}^{-1}\|.
+    \end{equation}
+    Thus
+    \[
+        \|C_{[k]}^{-1}-B_{[k]}^{-1}\|
+        =\|C_{[k]}^{-1}(B_{[k]}-C_{[k]})B_{[k]}^{-1}\|
+        \le 2nL^2\,2^{-\ell}.
+    \]
+
+    Rounding changes each entry by at most $2^{-\ell}$ and hence each row and column by at most $\sqrt n\,2^{-\ell}$ in Euclidean norm. The rows and columns of both $B$ and $C$ have norm at most $\sqrt n$. Thus, comparing the block elimination formulae for $C$ and $B$ given by~\eqref{eq:entry}, we obtain
+    \[
+        \begin{aligned}
+            |p_{k+1}(C)-p_{k+1}(B)|&\le\|C^{(k)}-B^{(k)}\|_{\max}\\
+            &\le 2^{-\ell}+n\,2^{-\ell}\|B_{[k]}^{-1}\|
+            +n\|C_{[k]}^{-1}-B_{[k]}^{-1}\|+n\,2^{-\ell}\|C_{[k]}^{-1}\|\\
+            &\le (1+nL+2n^2L^2+2nL)\,2^{-\ell}=\mathcal{O}(n^2L^2\,2^{-\ell})=o(n^{-2}).
+        \end{aligned}
+    \]
+    For large $n$ and $k<n-1$, twice this error is less than the gap in~\eqref{eq:gap}, so the pivot remains strictly largest in magnitude. Since $p_i(A)\ge1/n$, for sufficiently large $n$ we have
+    \[
+        p_i(C)\ge p_i(B)-\frac1{4n}
+        \ge\frac34p_i(A)-\frac14p_i(A)
+        \ge\frac12p_i(A),\qquad 1\le i\le n.
+    \]
+    Hence $C$ is CP with $g(C)\ge g(A)/2$, and~\eqref{eq:resolvent} gives $\psi(C)\le8\psi(A)$.
+\end{proof}
+
+To reproduce the growth of $C$ in a sign matrix, we first construct a matrix $D$ of order $(3\ell+1)n$ with entries in $\{0,1\}$ for which $3\ell n$ steps of elimination with complete pivots leave $C$.
+
+Let $E_0:=\lceil C\rceil$, where we take the ceiling entrywise. Because the entries of $C$ lie in $(-1,1]$, the entries of $E_0-C$ are multiples of $2^{-\ell}$ in $[0,1)$. Writing them in binary gives
+\begin{equation}\label{eq:digits}
+    C=E_0-\sum_{a=1}^{\ell}2^{-a}E_a,\qquad E_a\in\{0,1\}^{n\times n}.
+\end{equation}
+Suppose for the moment that $\ell=2$ and that we could also use $2$ as an entry of $D$. Eliminating the two diagonal blocks $2I$ in turn gives
+\[
+    \begin{pmatrix}
+        2I&0&I\\
+        I&2I&I\\
+        E_1&E_2&E_0
+    \end{pmatrix}
+    \ \longrightarrow\
+    \begin{pmatrix}
+        2I&\tfrac12 I\\
+        E_2&E_0-\tfrac12 E_1
+    \end{pmatrix}
+    \ \longrightarrow\
+    E_0-\tfrac12 E_1-\tfrac14 E_2=C.
+\]
+
+Since the entries of $D$ must be $0$ or $1$, we use a construction from Edelman and Urschel~\cite[proof of Theorem~3.3]{EU} to produce each pivot of $2$ as follows.
+\[
+    G:=\begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}
+    \ \longrightarrow\ \begin{pmatrix}-1&1\\1&1\end{pmatrix}
+    \ \longrightarrow\ (2).
+\]
+Because $e_3^\top G^{-1}e_3=1/2$, eliminating $G$ gives
+\begin{equation}
+    \begin{pmatrix}
+        G&e_3x^\top\\ ye_3^\top&B
+    \end{pmatrix}
+    \longrightarrow B-\frac12yx^\top.
+    \label{eq:gadget-elimination}
+\end{equation}
+
+For $\ell$ binary places we use $\ell$ copies of $G$ for each column of $C$. To halve the corresponding entry in every later copy, we put $e_3e_3^\top$ in every block below the diagonal. This gives a matrix $F$ of order $3\ell$ and a column $f$ of length $3\ell$,
+\begin{equation}\label{eq:chain}
+    F:=\begin{pmatrix}
+        G\\
+        e_3e_3^\top&G\\
+        \vdots&\ddots&\ddots\\
+        e_3e_3^\top&\cdots&e_3e_3^\top&G
+    \end{pmatrix},\qquad
+    f:=\begin{pmatrix}e_3\\e_3\\\vdots\\e_3\end{pmatrix}.
+\end{equation}
+We call $F$ a \emph{chain} and its diagonal blocks $G$ \emph{gadgets}. Using one chain for each column of $C$, let
+\[
+    D:=\begin{pmatrix}I_n\otimes F&I_n\otimes f\\V&E_0\end{pmatrix},
+    \qquad V:=\sum_{a=1}^{\ell}E_a\otimes e_{3a}^\top,
+\]
+where $e_{3a}\in\RR^{3\ell}$. Thus, the column of $V$ below the third pivot of gadget $a$ in chain $j$ is column $j$ of $E_a$.
+
+\begin{lemma}\label{lem:binary}
+    The above matrix $D$ is CP with $D^{(3\ell n)}=C$ and $\psi(D)=\mathcal{O}(n\ell\psi(C))$.
+\end{lemma}
+
+\begin{proof}
+    We track the last $n$ columns of $D$ as we eliminate the chains in order. The first two rows and columns of each gadget vanish outside it, so only the third pivot can change entries outside the gadget. Since $I_n\otimes F$ is block lower triangular, only the last $n$ entries of $x^\top$ from~\eqref{eq:gadget-elimination} can be nonzero. Thus, eliminating each gadget in $D$ changes only the last $n$ columns of the remaining matrix.
+
+    In $I_n\otimes f$, the third rows of the gadgets in chain $j$ are initially all $e_j^\top$. By~\eqref{eq:gadget-elimination}, eliminating a gadget halves this vector in every later gadget of the same chain. Hence, at gadget $a$, the vector equals $2^{1-a}e_j^\top$, and eliminating this gadget updates the lower right block by
+    \[
+        -\frac12(E_a)_{:,j}\bigl(2^{1-a}e_j^\top\bigr)=-2^{-a}(E_a)_{:,j}e_j^\top.
+    \]
+    Summing over $a$ and $j$ gives $D^{(3\ell n)}=C$.
+
+    By~\eqref{eq:digits}, the lower right block decreases entrywise from $E_0$ to $C$, both of which have entries in $[-1,1]$. Thus, all entries have magnitude at most $1$ before we eliminate each gadget and after its first pivot. After the second pivot, only the $2$ in the upper-left corner exceeds this bound. Thus, all three pivots are complete, and since $C$ is CP, so is $D$.
+    
+    To bound $\psi(D)$, we first bound the inverses of the leading blocks of $F$. For an arbitrary $h$, consider $Fz=h$ and write $z_a,h_a$ for the blocks of $z,h$ of length $3$. Letting $u_a:=\sum_{b\le a}e_3^\top z_b$ and $g:=G^{-1}e_3=\tfrac12(-1,1,1)^\top$, the $a$-th block row gives $Gz_a+e_3u_{a-1}=h_a$, so
+    \[
+        z_a=G^{-1}h_a-gu_{a-1},\qquad
+        u_a=u_{a-1}+e_3^\top z_a=\frac12 u_{a-1}+g^\top h_a,
+    \]
+    since $G$ is symmetric and $e_3^\top g=1/2$. Taking the Euclidean norm over $1\le a\le\ell$ and using $u_0=0$ gives
+    \[
+        \|u\|\le\frac12\|u\|+\|g\|\|h\|,\qquad u=(u_1,\dots,u_\ell)^\top.
+    \] 
+    Since $G^\top G=I+J$ has eigenvalues $4,1,1$, we have $\|G^{-1}\|=1$. Thus
+    \[
+        \|z\|\le\|G^{-1}\|\|h\|+\|g\|\|u\|\le(1+2\|g\|^2)\|h\|=\frac52\|h\|
+        \implies \|F^{-1}\|\le\frac52.
+    \]
+    
+    Writing $k=3r+d$ with $0\le d\le2$, we have $F_{[k]}=\operatorname{diag}(F_{[3r]},G_{[d]})$, as the first two rows and columns of $e_3e_3^\top$ are zero. Since $\ell$ was arbitrary in the preceding argument, the chain $F_{[3r]}$ satisfies the same bound. Together with $G_{[1]}=(1)$ and $\|G_{[2]}^{-1}\|\le2$, this gives $\|F_{[k]}^{-1}\|\le5/2$.
+
+    For $0\le k\le3\ell n$, $D_{[k]}$ is a direct sum of chains and at most one partial chain, so $\|D_{[k]}^{-1}\|\le5/2$. The next pivot has magnitude at least $1$, so the corresponding terms in $\psi(D)$ are at most $7/2$.
+
+    Now let $k=3\ell n+j$ with $1\le j<n$. Since $D^{(3\ell n)}=C$, the first $3\ell n$ steps of elimination on $D_{[k]}$ leave $C_{[j]}$. Write $X$ for the first $j$ columns of $I_n\otimes f$ and $Y$ for the first $j$ rows of $V$. We have $\|(I_n\otimes F)^{-1}\|\le5/2$ and $\|X\|=\|f\|=\sqrt\ell$. Since $V$ has at most $n^2\ell$ ones, the Frobenius norm of $Y$ is at most $n\sqrt\ell$, implying $\|Y\|\le n\sqrt{\ell}$. Thus the block inverse formula~\eqref{eq:blockinverse} gives
+    \[
+        \|D_{[k]}^{-1}\|=\mathcal{O}\bigl(1+n\ell\|C_{[j]}^{-1}\|\bigr).
+    \]
+    Dividing by the next pivot magnitude $p_{j+1}(C)$ gives $\psi(D)=\mathcal{O}(n\ell\psi(C))$ since $\psi(C)\ge1$.
+\end{proof}
+
+We now pass from $D$ to a sign matrix $T$. If we simply pad $J-2D$ with a first row and column of ones, eliminating the first pivot leaves $-2D$, as desired. However, for a leading block of order $k+1$, the two outer factors in taking the block inverse have norm $\sqrt{k+1}=\mathcal{O}(\sqrt{n\ell})$. This costs us a factor of order $n\ell$ in the bound on $\psi(T)$, which we can avoid by obtaining $-2D$ as the Schur complement of a larger leading block.
+
+\begin{proof}[Proof of \Cref{prop:sign}]
+    Let $C$ and $D$ be as in \Cref{lem:rounding,lem:binary}. With blocks of order $(3\ell+1)n$ after the first row and column, put
+    \[
+        T:=\left(\begin{array}{c|ccc}
+            1&\mathbf1^\top&\mathbf1^\top&\mathbf1^\top\\ \hline
+            \mathbf1&J-2I&J&J-2I\\
+            \mathbf1&J&J-2I&J\\
+            \mathbf1&J&J-2I&J-2D
+        \end{array}\right)
+        \ \longrightarrow\
+        -2\begin{pmatrix}I&0&I\\0&I&0\\0&I&D\end{pmatrix}
+        \ \longrightarrow\ -2D.
+    \]
+    The $2(3\ell+1)n$ pivots following the initial $1$ have magnitude $2$ and are complete. Indeed, the first diagonal block $-2I$ has only zeros below it and the second has only zeros to its right, so eliminating either block leaves the remaining entries unchanged. Thus, $T$ is CP and, by \Cref{lem:binary,lem:rounding},
+    \[
+        g(T)\ge2\max_k p_k(C)=2g(C)\ge g(A).
+    \]
+
+    It remains to bound $\psi(T)$. Let $c:=2(3\ell+1)n+1$. For $1\le k<c$, eliminating the first pivot of $T_{[k+1]}$ leaves $-2I_k$. By the block inverse formula, $\|T_{[k+1]}^{-1}\|=\mathcal{O}(n\ell)$, so the first $c$ terms in the maximum defining $\psi(T)$ are $\mathcal{O}(n\ell)$, as is $\|T_{[c]}^{-1}\|$.
+
+    Now let $0\le k<(3\ell+1)n$. Performing $c$ elimination steps gives
+    \[
+        T_{[c+k]}=\begin{pmatrix}T_{[c]}&X\\Y&Z\end{pmatrix}
+        \ \longrightarrow\ Z-YT_{[c]}^{-1}X=-2D_{[k]},
+    \]
+    where, by construction, $X$ consists of columns $2,\dots,k+1$ of $T_{[c]}$, and $Y$ consists of the first $k$ rows of the last block row of $T_{[c]}$. Thus, for $1\le j\le k$,
+    \[
+        (T_{[c]}^{-1}X)_{:,j}=e_{j+1},\qquad
+        (YT_{[c]}^{-1})_{j,:}=e_{(3\ell+1)n+1+j}^\top.
+    \]
+    Therefore, the outer factors in the block inverse formula have norm at most $\sqrt2$, yielding
+    \[
+        \|T_{[c+k]}^{-1}\|\le\|T_{[c]}^{-1}\|+\|D_{[k]}^{-1}\|.
+    \]
+    Each pivot of $D$ is either a pivot of $C$ or one of $1,-1,2$, so $1/p_{k+1}(D)\le\psi(C)$. Since $p_{c+k+1}(T)=2p_{k+1}(D)$, we have
+    \[
+        \frac{1+\|T_{[c+k]}^{-1}\|}{p_{c+k+1}(T)}\le\frac{\|T_{[c]}^{-1}\|}{2p_{k+1}(D)}+\frac{1+\|D_{[k]}^{-1}\|}{2p_{k+1}(D)}\le\frac12\|T_{[c]}^{-1}\|\psi(C)+\frac12\psi(D).
+    \]
+    Therefore, by \Cref{lem:rounding,lem:binary},
+    \[
+        \psi(T)=\mathcal{O}(n\ell\psi(C)+\psi(D))=\mathcal{O}(n^2\ell)=o(m^2),
+    \]
+    since $m=3(3\ell+1)n+1$ and $\ell\to\infty$.
+\end{proof}
+
+\section{Proof of \texorpdfstring{\Cref{thm:main}}{Theorem \getrefnumber{thm:main}}}\label{sec:proof}
+
+It remains to find CP real matrices $A$ of order $n$ with $\|A\|_{\max}=1$, growth $n^{\Theta(\log n)}$, and $\psi(A)\le n$. For the growth we adapt the construction of Shah and Urschel~\cite[proof of Theorem~7.12]{SU}. For $n\ge2$, put
+\[
+    \alpha(n):=\frac{n^{1/4}}{\log n},\qquad
+    \beta(n):=\frac{n^{1/4}}{(\log n)^{3/2}},\qquad
+    \gamma(n):=\frac{n^{1/4}}{(\log n)^2},
+\]
+so that $\beta(n)^2=\alpha(n)\gamma(n)$ and $n/\alpha=o(n)$. When the order is unambiguous, we simply write $\alpha,\beta,\gamma$. For a CP matrix $A$ of order $n$, define the $4n\times4n$ matrix
+\[
+    B(A):=\begin{pmatrix}
+        I&0&\alpha Q^\top&\gamma A/\|A\|\\
+        0&I&\beta WQ^\top&0\\
+        \alpha WQ&0&0&0\\
+        0&\beta W^\top&0&0
+    \end{pmatrix},
+\]
+where $W$ and $Q$ are orthogonal matrices of order $n$. Suppose that $\|A\|_{\max}=1$ and $\alpha(n)/4\le\|A\|\le3\alpha(n)$. For sufficiently large $n$, we may choose $W$ and $Q$ as in~\cite[Proposition~7.11]{SU} so that $W$ and $B(A)$ are CP, $\|B(A)\|_{\max}=1$ and
+\[
+    \alpha(4n)/4\le\alpha(n)\le\|B(A)\|\le3\alpha(n)\le3\alpha(4n).
+\]
+Shah and Urschel thus obtain a sequence of CP matrices by repeatedly replacing $A$ by $B(A)$.
+
+To see what happens to $\psi$ along this sequence, consider the last row of $B(A)^{-1}$. Because multiplying it by the last block column of $B(A)$ gives $e_n^\top$, its first $n$ entries are $\|A\|/\gamma$ times the last row of $A^{-1}$. Hence
+\[
+    \|e_{4n}^\top B(A)^{-1}\|\ge\frac{\|A\|}{\gamma}\|e_n^\top A^{-1}\|
+    \ge\frac{\log n}{4}\|e_n^\top A^{-1}\|.
+\]
+Since each step multiplies the order by $4$ and $(\log n)/4$ tends to infinity, the norm of the last row of the inverse grows faster than any polynomial in the order. By the block inverse formula and the bound $\|A\|\le n$,
+\[
+    \psi(A)\ge\frac{1+\|A_{[n-1]}^{-1}\|}{p_n(A)}
+    \ge\frac{\|e_n^\top A^{-1}\|}{1+\|A\|}
+    \ge\frac{\|e_n^\top A^{-1}\|}{1+n},
+\]
+so the same growth holds for $\psi(A)$.
+
+To control this, we transpose the input at each step. For $B(A^\top)$ the same calculation involves the last column of $A^{-1}$, so we can no longer iterate the lower bound. We will see that this change gives $\psi(A)\le n$ while retaining the growth bound of Shah and Urschel.
+
+\begin{proposition}\label{prop:real}
+    Fix a sufficiently large power of two $n_0$ and put $n_i:=4^in_0$ for $i\ge0$. There are CP real matrices $A_i$ of order $n_i$ with $\|A_i\|_{\max}=1$, $\psi(A_i)\le n_i$, and
+    \[
+        g(A_i)\ge n_i^{\frac{1}{16}\log_2 n_i-\mathcal{O}(\log\log n_i)}
+        \qquad\text{as }i\to\infty.
+    \]
+\end{proposition}
+
+\begin{proof}
+    Following Shah and Urschel~\cite[proof of Theorem~7.12]{SU}, we start with the CP matrix $A_0=(I+tJ)/(1+t)$, where $0<t<1$ is chosen so that $\|A_0\|=\alpha(n_0)$. Since transposition preserves complete pivoting, the pivot magnitudes, $\|\cdot\|$ and $\|\cdot\|_{\max}$, we may take $A_{i+1}:=B(A_i^\top)$ at each step.
+
+    Fix $i\ge0$ and write $n=n_i$, $A=A_i$, and $B=A_{i+1}$. As in~\cite[(7.12)]{SU},
+    \[
+        B^{(3n)}=\lambda A^\top,\qquad \lambda:=\frac{\gamma^2}{\|A\|}
+        \ge\frac{\gamma^2}{3\alpha}=\frac{n^{1/4}}{3(\log n)^3},\qquad \frac{n}{\lambda}=o(n).    
+    \]
+    Thus, $g(B)\ge\lambda g(A)$. Following their argument, this gives
+    \[
+        g(A_i)\ge\prod_{j=0}^{i-1}\frac{n_j^{1/4}}{3(\log n_j)^3}
+        =n_i^{\frac{1}{16}\log_2 n_i-\mathcal{O}(\log\log n_i)}.
+    \]
+
+    It remains to show that $\psi(A_i)\le n_i$. For the last $n$ pivots, the expression for $B_{[3n+k]}^{-1}$ involves both $A_{[k]}^{-1}$ and $A_{[k]}^{-1}A_{1:k,:}$. We therefore define
+    \[
+        F_k(A):=A_{[k]}^{-1}A_{1:k,:},\qquad
+        \chi(A):=\max_{0\le k<n}\frac{\|F_k(A)\|}{p_{k+1}(A)}.
+    \]
+    To prove $\psi(A_i)\le n_i$ by induction, we will also maintain the bound $\chi(A_i)\le n_i(\log n_i)^3$.
+
+    For $r<2n$, $B_{[r]}=I_r$ and $p_{r+1}(B)=1$. For $0\le j\le n$, eliminating $I_{2n}$ in $B_{[2n+j]}$ gives
+    \[
+        B_{[2n+j]}=\begin{pmatrix}I_{2n}&X\\Z&0\end{pmatrix}
+        \longrightarrow -ZX=-\alpha^2 W_{[j]}.
+    \]
+    Since $\|X\|,\|Z\|\le\|B\|\le3\alpha$, we have
+    \[
+        \|B_{[2n+j]}^{-1}\|
+        \le1+\frac{1+9\alpha^2}{\alpha^2}\|W_{[j]}^{-1}\|
+        =\mathcal{O}(1+\|W_{[j]}^{-1}\|).
+    \]
+    For $j=n$ orthogonality gives $\|B_{[3n]}^{-1}\|=\mathcal{O}(1)$. For $j<n$ the next pivot has magnitude $\alpha^2p_{j+1}(W)$.
+
+    Thus, to bound the corresponding term in $\psi(B)$, we compare $\|W_{[j]}^{-1}\|$ with $p_{j+1}(W)$. For $0<j<n$, write
+    \[
+        W=\begin{pmatrix}W_{[j]}&U\\V&R\end{pmatrix},\qquad W_{[j]}W_{[j]}^\top=I-UU^\top,\qquad R^\top R=I-U^\top U,
+    \]
+    where the last two identities follow from orthogonality. Thus, $W_{[j]}$ and $R$ have the same least singular value, namely $\sqrt{1-\|U\|^2}$. Since $W^{-1}=W^\top$, the block inverse formula yields $(W^{(j)})^{-1}=R^\top$, giving
+    \[
+        1\le\|W_{[j]}^{-1}\|=\|R^{-1}\|=\|(R^\top)^{-1}\|=\|W^{(j)}\|.
+    \]
+
+    Since $W$ is CP, each entry of $W^{(j)}$ has magnitude at most $p_{j+1}(W)$, so $\|W^{(j)}\|\le n p_{j+1}(W)$. Thus, for $0\le j<n$,
+    \[
+        \frac{1+\|B_{[2n+j]}^{-1}\|}{p_{2n+j+1}(B)}
+        =\mathcal{O}\left(\frac{n p_{j+1}(W)}{\alpha^2p_{j+1}(W)}\right)
+        =\mathcal{O}\left(\frac n{\alpha^2}\right).
+    \]
+    For $r<2n$ the terms in $\psi(B)$ are at most $2$, so the bound holds for all $r<3n$. Since
+    \[
+        \|F_r(B)\|\le\|B_{[r]}^{-1}\|\|B\|\le3\alpha\|B_{[r]}^{-1}\|,
+    \]
+    the corresponding terms in $\chi(B)$ are $\mathcal{O}(n/\alpha)$.
+
+    Now let $r=3n+k$ with $0\le k<n$. Since $B^{(3n)}=\lambda A^\top$, eliminating $B_{[3n]}$ in $B_{[r]}$ leaves $\lambda(A^\top)_{[k]}$, so $p_{r+1}(B)=\lambda p_{k+1}(A)$. The upper right $3n\times n$ block of $B$ is $EA^\top$, where
+    \[
+        E:=\frac{\gamma}{\|A\|}\begin{pmatrix}I&0&0\end{pmatrix}^\top,\qquad
+        \|B_{[3n]}^{-1}E\|\le\|B_{[3n]}^{-1}\|\frac{\gamma}{\|A\|}=\mathcal{O}(1).
+    \]
+    In $B_{[r]}$ we retain only the first $k$ columns of $EA^\top$. To bound the upper right block of $B_{[r]}^{-1}$, we use the identity
+    \[
+        E(A^\top)_{:,1:k}(A^\top)_{[k]}^{-1}
+        =E\bigl(A_{[k]}^{-1}A_{1:k,:}\bigr)^\top=E F_k(A)^\top.
+    \]
+    The lower left block of $B_{[r]}$ consists of the first $k$ rows of $\begin{pmatrix}0&\beta W^\top&0\end{pmatrix}$ and hence has norm at most $\beta$. Therefore,
+    \[
+        \begin{aligned}
+            \|B_{[r]}^{-1}\|
+            &\le\|B_{[3n]}^{-1}\|+\frac{1+\beta\|B_{[3n]}^{-1}\|}{\lambda}
+            \left\|\begin{pmatrix}-B_{[3n]}^{-1}E F_k(A)^\top\\ (A^\top)_{[k]}^{-1}\end{pmatrix}\right\|=\mathcal{O}\left(1+\frac{\beta}{\lambda}\bigl(\|F_k(A)\|+\|A_{[k]}^{-1}\|\bigr)\right).
+        \end{aligned}
+    \]
+
+    It remains to bound the terms in $\chi(B)$ with $r\ge3n$. We solve $B_{[r]}F_r(B)=B_{1:r,:}$ by block elimination. After $3n$ steps the right-hand side is $\begin{pmatrix}0&\lambda(A^\top)_{1:k,:}\end{pmatrix}$, so the last $k$ rows of $F_r(B)$ are $\begin{pmatrix}0&F_k(A^\top)\end{pmatrix}$. Solving for the upper right block of $F_r(B)$ gives
+    \[
+        F_r(B)=\begin{pmatrix}
+            I_{3n}&B_{[3n]}^{-1}E\bigl(A^\top-(A^\top)_{:,1:k}F_k(A^\top)\bigr)\\
+            0&F_k(A^\top)
+        \end{pmatrix}.
+    \]
+    The difference in parentheses is $\text{diag}(0_k,(A^\top)^{(k)})$, whose norm is at most $n p_{k+1}(A)$ since $A^\top$ is CP. Also, $\|F_k(A^\top)\|\le\|A_{[k]}^{-1}\|\|A\|$, so
+    \[
+        \|F_r(B)\|=\mathcal{O}\left(1+n p_{k+1}(A)+\alpha\|A_{[k]}^{-1}\|\right).
+    \]
+    Dividing these bounds by $p_{r+1}(B)=\lambda p_{k+1}(A)$ and including the terms with $r<3n$ gives
+    \[
+        \psi(B)=\mathcal{O}\left(\frac n{\alpha^2}+\frac{\psi(A)}{\lambda}+\frac{\beta}{\lambda^2}\bigl(\chi(A)+\psi(A)\bigr)\right),\qquad\chi(B)=\mathcal{O}\left(\frac n\alpha+\frac{n+\alpha\psi(A)}{\lambda}\right).
+    \]
+
+    Since $A_0\succeq I/2$, we have $1/p_k(A_0)\le\|(A_0)_{[k]}^{-1}\|\le2$ for $1\le k\le n_0$. Thus, $\psi(A_0)\le6$ and $\chi(A_0)\le6\alpha(n_0)$. Further, if $\psi(A)\le n$ and $\chi(A)\le n(\log n)^3$, the above estimates give
+    \[
+        \psi(B)=\mathcal{O}\left(\frac n{\alpha^2}+\frac n\lambda+\frac{\beta n(\log n)^3}{\lambda^2}\right)=o(n),\qquad\chi(B)=\mathcal{O}\left(\frac{\alpha n}{\lambda}\right)=\mathcal{O}\bigl(n(\log n)^2\bigr).
+    \]
+    Thus, both bounds are preserved on passing from $A$ to $B$, completing the proof.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+    Let $N=h2^d$ be as in the statement. To apply \Cref{prop:transfer}, we need $N=br$ with $b\ge r:=sq^2$. Take $r$ to be the largest power of two dividing $2^d$ with $r^2\le N$. Then $b=N/r\ge r$ and
+    \[
+        \frac12\sqrt N\le r\le\sqrt N,
+    \]
+    since $2^d\ge\sqrt N$. Thus, the Kronecker product of a Hadamard matrix of order $h$ with $W_{2^d/r}$ gives the required matrix $K$ of order $b$.
+
+    Fix a power of two $n_0$ large enough for \Cref{prop:sign,prop:real}. For each $n_i=4^in_0$, these propositions give a CP sign matrix $T$ of order $m=\mathcal{O}(n_i(\log n_i)^2)$ with $\psi(T)\le m^2$ and $g(T)\ge g(A_i)$. Let $q$ be the smallest power of two with $q\ge m$. Thus, to satisfy the conditions of~\Cref{prop:transfer} with $s=r/q^2$, it suffices to show $16q^2m^6\log(2N)\le r$.
+
+    Since $q<2m$, the left-hand side is $\mathcal{O}(n_i^8(\log n_i)^{16}\log(2N))$. We therefore take the largest $n=n_i$ with $n\le r^{1/8}/(\log N)^3$. Such an $n$ exists for $N$ sufficiently large, and
+    \[
+        16q^2m^6\log(2N)=\mathcal{O}\bigl(n^8(\log N)^{17}\bigr)
+        =\mathcal{O}\bigl(r/(\log N)^7\bigr)\le r.
+    \]
+    In particular, $q^2\le r$, so $s=r/q^2$ is a power of two. Therefore,~\Cref{prop:transfer} gives a CP Hadamard matrix $H$ of order $N$ with $g(H)\ge sg(T)\ge g(A_i)$.
+
+    Since consecutive orders $n_i$ differ by a factor of $4$, our choice of $n$ gives
+    \[
+        \log_2 n=\frac18\log_2 r-3\log_2\log N+\mathcal{O}(1)
+        =\frac1{16}\log_2 N+\mathcal{O}(\log\log N).
+    \]
+    Hence, by \Cref{prop:real}, writing $n=N^{\log_2 n/\log_2 N}$, there is a universal constant $C$ such that
+    \[
+        \Gamma_{\mathrm{Had}}(N)\ge g(A_i)\ge n^{\frac{1}{16}\log_2 n-\mathcal{O}(\log\log n)}\ge N^{(\log_2 N)/4096-C\log\log N}.\qedhere
+    \]
+\end{proof}
+
+\section{Conclusion}
+In~\cite{Andia}, the author conjectured that $\Gamma_{\mathrm{Had}}(N)=N^{\Theta(\log N)}$ as $N$ tends to infinity through all Hadamard orders. \Cref{thm:main} establishes this as $N\to\infty$ through orders of the form $N=h2^d$, where $h$ is a Hadamard order and $2^d\ge h$. The conjecture remains open in general.
+
+In particular, despite extensive searches, the author has been unable to find a CP Hadamard matrix of order $4p$, with $p$ an odd prime, whose growth factor exceeds $4p$. It also remains open whether $\Gamma_{\mathrm{Had}}(N)>N$ for any Hadamard order $N<4096$.
+
+\section*{Acknowledgements}
+AI tools were used extensively in developing the constructions and proofs in this paper. In particular, GPT-6 Astra Pro discovered the proof of~\Cref{thm:main} after the author suggested trying to embed sign matrices with quasipolynomial growth in larger Hadamard matrices. The author organized the final presentation and takes full responsibility for all content.
+
+\bibliographystyle{plain}
+\bibliography{citations}
+
+\end{document}

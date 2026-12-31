@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>lean linker</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="katex/katex.min.css"><link rel="stylesheet" href="math.css"></head><body>
+<header><b class="brand"><i>⟦↗⟧</i> lean linker</b><span class="path"></span><button id="swap" title="Swap manuscript and proof inspector" aria-label="Swap pane positions">⇄</button><button id="project-check">Paper verification</button><a target="_blank" href="/paper.pdf">Original PDF ↗</a></header>
+<main class="reversed"><section class="reader" id="manuscript"><nav><b>Manuscript</b><span id="pagecount"></span><button id="zoom" aria-label="Change manuscript zoom" title="Pinch over the manuscript to zoom, or click to cycle through 100%, 125% and 150%">100%</button><select aria-label="Jump to a linked result" id="jump"></select></nav><div id="pages" tabindex="0" aria-label="Scrollable manuscript"></div></section>
+<div id="divider" role="separator" tabindex="0" aria-controls="manuscript inspector"
+  aria-label="Resize panes" aria-orientation="vertical" aria-valuenow="45"
+  title="Drag to resize · Double-click to reset"></div>
+<section class="inspector" id="inspector"><nav><b>Proof inspector</b><button id="find" hidden title="Search declarations (⌘ K)">⌕ Find</button><span id="position"></span><button id="prev" aria-label="Previous result">←</button><button id="next" aria-label="Next result">→</button></nav><article id="info"></article></section></main>
+<dialog id="project-dialog"><form method="dialog"><button aria-label="Close">×</button></form><h2>Paper verification</h2><div id="project-ticket"></div></dialog>
+<dialog id="search"><div class="searchbar"><input type="search" aria-label="Search Lean declarations" placeholder="Search definitions, results and files…" autocomplete="off"><button title="Close" onclick="this.closest('dialog').close()">×</button></div><div id="hits"></div></dialog>
+<script src="katex/katex.min.js"></script><script src="math.js"></script>
+<script src="reader.js"></script></body></html>

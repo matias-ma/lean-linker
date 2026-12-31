@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.pdf binary
+*.icns binary
+*.woff2 binary
+examples/hadamard/statements.json linguist-generated=true
+web/katex/** linguist-vendored=true

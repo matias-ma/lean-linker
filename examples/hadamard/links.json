@@ -1,0 +1,74 @@
+[
+  {
+    "label": "thm:main",
+    "name": "Paper.main",
+    "title": "Growth at a prescribed order",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "hadamard_growth"
+  },
+  {
+    "label": "prop:transfer",
+    "name": "Paper.transfer",
+    "title": "Transfer to a Hadamard matrix",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "transfer"
+  },
+  {
+    "label": "lem:compare",
+    "name": "Paper.compare_pivots",
+    "title": "Comparison of pivots",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "compare_pivots"
+  },
+  {
+    "label": "lem:walsh",
+    "name": "Paper.walsh_prefix",
+    "title": "Signed Sylvester prefix",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "walsh_prefix"
+  },
+  {
+    "label": "prop:sign",
+    "name": "Paper.sign_encoding",
+    "title": "Encoding a real matrix in signs",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "sign_encoding"
+  },
+  {
+    "label": "lem:rounding",
+    "name": "Paper.rounding",
+    "title": "Rounding to the dyadic grid",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "rounding"
+  },
+  {
+    "label": "lem:binary",
+    "name": "Paper.binary",
+    "title": "Eliminating the binary chains",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "binary"
+  },
+  {
+    "label": "prop:real",
+    "name": "Paper.real_sources",
+    "title": "Real matrices from the transposed iteration",
+    "source": "HadamardQuasipoly/Paper.lean",
+    "checks": [],
+    "note": "",
+    "construction": "real_sources"
+  }
+]

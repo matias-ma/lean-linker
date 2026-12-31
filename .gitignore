@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+.lake/
+tickets/
+index.tmp
+/web/pages/
+/profiles/
+/paper.json
+/links.json
+*.app/

@@ -1,0 +1,478 @@
+% Each entry is a LaTeX fragment. Names in \texttt are links to Lean declarations.
+%% Paper.main 89257f2047d0fc8a
+There exist a real number \(C\) and a natural number \(N_0\) that work for every \(N\ge N_0\) and every pair of natural numbers \(h,d\).
+
+The bound applies whenever \(\texttt{HadamardOrder}(h)\) holds, \(N=h\cdot 2^d\), and \(h\le 2^d\). The first condition means that \(h>0\) and some Hadamard matrix has order \(h\).
+
+Under those three hypotheses,
+\[
+ N^{\log_2(N)/4096-C\log(\log N)}
+ \le \texttt{Gamma}(N).
+\]
+Here \(\texttt{Gamma}(N)\) is the supremum of the growth factors of completely pivoted Hadamard matrices of order \(N\). Both logarithms in \(\log(\log N)\) are natural.
+
+%% Paper.transfer 356962e52759433f
+Take natural numbers \(m,s,q,b\) with \(m>0\). Assume that \(T\) is completely pivoted at order \(m\) and its first \(m\) rows and columns form a sign matrix. Both \(s\) and \(q\) must be powers of two, with \(m\le q\). We are given a matrix \(K\) satisfying \(\texttt{Had}(K,b)\) and \(sq^2\le b\).
+
+Write \(N=bsq^2\). The remaining hypothesis is
+\[
+16m^2\,\texttt{psi}(T,m)^2\log(2N)\le s.
+\]
+
+Set \(\texttt{cut}=(s-1)q^2\). There is a single matrix \(H\) satisfying both \(\texttt{CP}(H,N)\) and \(\texttt{Had}(H,N)\) with \(\texttt{cut}+m\le N\). After \(\texttt{cut}\) steps, for every \(0\le i,j<m\),
+\[
+\texttt{tail}(H,\texttt{cut},i,j)=s\,T(i,j).
+\]
+For every \(0\le k<m\), the pivot magnitudes satisfy
+\[
+|\texttt{pivot}(H,\texttt{cut}+k)|=s\,|\texttt{pivot}(T,k)|.
+\]
+The same \(H\) satisfies \(s\,\texttt{g}(T,m)\le\texttt{g}(H,N)\).
+
+%% Paper.compare_pivots 7dc337e5b1be3253
+Take \(0<m\le N\) and assume \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\). The real numbers \(s,M\) are positive and \(Mm\,\texttt{psi}(T,m)\le s\). For \(0\le i,j<m\), assume \(S(i,j)=sT(i,j)\).
+
+Fix any column \(0\le j<N\). Either \(|S(i,j)|\le M\) for every \(0\le i<m\), or there is one vector \(\xi\) for this column such that
+\[
+\sum_{a=0}^{m-1}|\xi_a|\le s,\qquad
+S(i,j)=\sum_{a=0}^{m-1}T(i,a)\xi_a
+\]
+for every \(0\le i<m\). Below the block, \(|S(i,j)|\le M\) must hold for every \(m\le i<N\) and \(0\le j<N\).
+
+Then \(\texttt{PrefixCP}(S,m,N)\) holds. Each of the first \(m\) diagonal pivots is nonzero and maximal in absolute value in the remaining square. For every \(0\le k<m\),
+\[
+|\texttt{pivot}(S,k)|=s\,|\texttt{pivot}(T,k)|.
+\]
+
+%% Paper.walsh_prefix 5875ec432ab782e1
+Take natural numbers \(a,k,N\) with \(k\le 2^a\) and \(k\le N\). Let \(u,v\) be real sequences whose values at indices below \(2^a\) are signs. Write \(W=\texttt{signScale}(\texttt{sylvester}(a),u,v)\).
+
+Suppose \(|X(i,j)|\le1\) for \(0\le i,j<N\). For \(0\le i,j<k\) we require
+\[
+X(i,j)=u(i)\,\texttt{sylvester}(a,i,j)\,v(j).
+\]
+For each \(k\le j<N\), assume \(\texttt{RestrictedColumn}(X,W,k,2^a,j)\). This means we can choose a column \(0\le b<2^a\) and one scalar \(c\in\{0,1,-1\}\) for which \(X(i,j)=cW(i,b)\) for every \(0\le i<k\).
+
+The conclusion is \(\texttt{PrefixCP}(X,k,N)\). At each step \(0\le t<k\), the diagonal pivot is nonzero and its magnitude is at least that of every entry remaining in the order-\(N\) square.
+
+%% Paper.sign_encoding 36020fe56538d222
+There is a threshold for \(n\) that works for every matrix \(A\). Once \(n\) reaches it, assume that \(A\) is completely pivoted at order \(n\), its largest absolute entry \(\texttt{entryMax}(A,n)\) equals \(1\), and \(\texttt{psi}(A,n)\le n\).
+
+The following two sizes depend only on \(n\).
+\[
+\ell=\lceil(\log_2 n)^2\rceil,\qquad m=3(3\ell+1)n+1.
+\]
+There exists a matrix \(T\) satisfying \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\). The same \(T\) satisfies both bounds
+\[
+\texttt{g}(A,n)\le\texttt{g}(T,m),\qquad
+\texttt{psi}(T,m)\le m^2.
+\]
+
+%% Paper.rounding b3fab748f039f834
+For every sufficiently large natural number \(n\), take any \(A\) satisfying \(\texttt{CP}(A,n)\), \(\texttt{entryMax}(A,n)=1\) and \(\texttt{psi}(A,n)\le n\). Put \(\ell=\lceil(\log_2 n)^2\rceil\).
+
+There is a completely pivoted \(C\) of order \(n\) with \(C(0,0)=1\). For every \(0\le i,j<n\), we have \(-1<C(i,j)\le1\) and \(C(i,j)=z/2^\ell\) for some integer \(z\) that may depend on \(i,j\).
+
+For every pivot index \(0\le k<n\),
+\[
+|\texttt{pivot}(A,k)|/2\le|\texttt{pivot}(C,k)|.
+\]
+When \(k\) denotes a block size, the range is \(1\le k<n\). In that range,
+\[
+\|\texttt{leading}(C,k)^{-1}\|\le4\|\texttt{leading}(A,k)^{-1}\|.
+\]
+Finally, the same \(C\) satisfies
+\[
+\begin{aligned}
+\texttt{g}(A,n)/2&\le\texttt{g}(C,n),\\
+\texttt{psi}(C,n)&\le8\,\texttt{psi}(A,n)\le8n.
+\end{aligned}
+\]
+
+%% Paper.binary ba18cbdf0bae927f
+Start with a particular expansion \(d:\texttt{Expansion}(C,n,\ell)\). Assume \(n>0\), \(\ell>0\), \(\texttt{CP}(C,n)\) and \(C(0,0)=1\).
+
+The expansion determines \(D=\texttt{Expansion.binaryMatrix}(d)\). Write \(m=(3\ell+1)n\). Lean proves three facts about this specific \(D\).
+
+First, \(\texttt{CP}(D,m)\) holds. Second, after \(3\ell n\) steps the remaining block agrees with \(C\) entry by entry. For every \(0\le i,j<n\),
+\[
+\texttt{tail}(D,3\ell n,i,j)=C(i,j).
+\]
+Third, Lean gives the following explicit bound.
+\[
+\texttt{psi}(D,m)\le13n\ell\,\texttt{psi}(C,n).
+\]
+
+%% Paper.real_sources df4867b2ba2e7c55
+For every sufficiently large natural number \(n_0\), assume \(n_0=2^a\) for some natural number \(a\). Lean gives one sequence of matrices \(A:\mathbb N\to\texttt{Mat}\) with two guarantees.
+
+For every \(i\ge0\), set \(n=4^i n_0\). The matrix \(A(i)\) is completely pivoted at order \(n\), with
+\[
+\texttt{entryMax}(A(i),n)=1,\qquad \texttt{psi}(A(i),n)\le n.
+\]
+For all sufficiently large \(i\), using the same \(A\) and again setting \(n=4^i n_0\), we also have
+\[
+ n^{\frac1{16}\log_2 n-7\log(\log n)}\le\texttt{g}(A(i),n).
+\]
+Only this growth bound has a second threshold on \(i\).
+
+%% Paper.entryMax 398ea25d70192c1e
+Lean takes the supremum of the absolute values of the entries in the leading \(n\times n\) block of \(A\). For \(n>0\), this is \(\|A\|_{\max}=\max_{1\le i,j\le n}|A_{ij}|\).
+
+%% Paper.g 1b8688ee55b2fea3
+Lean divides the supremum of the first \(n\) pivot magnitudes by \(\texttt{Paper.entryMax}(A,n)\). For a completely pivoted matrix \(A\) of order \(n>0\), the growth factor is
+\[
+g(A)=\frac{\max_{1\le k\le n}p_k(A)}{\|A\|_{\max}}.
+\]
+Here \(p_k(A)\) is the magnitude of pivot number \(k\), written \(|\texttt{pivot}(A,k-1)|\) in Lean.
+
+%% Paper.Gamma 1a601bfd1f4ce28a
+For a Hadamard order \(N\), \(\Gamma_{\mathrm{Had}}(N)\) is the maximum of \(g(H)\) over all completely pivoted Hadamard matrices of order \(N\). Lean writes the maximum as a supremum and proves it is attained.
+
+%% hadamard_growth a289afd51b6936b6
+There exist \(C\in\mathbb R\) and \(N_0\in\mathbb N\) such that for all \(N,h,d\in\mathbb N\) with \(N\ge N_0\), if \(\texttt{HadamardOrder}(h)\), \(N=h\,2^d\) and \(h\le 2^d\), then
+\[
+N^{\frac{1}{4096}\log_2 N-C\log(\log N)}\le\texttt{gammaHad}(N).
+\]
+
+%% transfer 448acc368e9543d7
+Let \(m,s,q,b\in\mathbb N\) and \(T,K:\texttt{Mat}\). Assume \(0<m\), \(\texttt{CP}(T,m)\), \(\texttt{SignMatrix}(T,m)\), \(s=2^a\) and \(q=2^c\) for some \(a,c\in\mathbb N\), \(m\le q\), \(\texttt{Had}(K,b)\) and \(sq^2\le b\).
+
+Write \(N=bsq^2\). If
+\[
+16m^2\,\texttt{psi}(T,m)^2\log(2N)\le s,
+\]
+then there exists \(H:\texttt{Mat}\) such that \(\texttt{Had}(H,N)\), \(\texttt{CP}(H,N)\) and
+\[
+\texttt{Planted}(H,T,N,(s-1)q^2,m,s).
+\]
+
+%% compare_pivots 8fda3696dfd60ffa
+For \(m,N\in\mathbb N\), \(0<m\le N\), let \(T,S:\texttt{Mat}\) satisfy \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\). Let \(s,M\in\mathbb R\) be positive with \(Mm\,\texttt{psi}(T,m)\le s\).
+
+Assume \(S(i,j)=sT(i,j)\) for all \(i,j<m\), \(\texttt{ColumnCondition}(S,T,m,N,s,M)\), and \(|S(i,j)|\le M\) for all \(m\le i<N\), \(j<N\).
+
+Then \(\texttt{PrefixCP}(S,m,N)\) and, for every \(k<m\),
+\[
+\texttt{pivot}(S,k)=s\,\texttt{pivot}(T,k).
+\]
+
+%% walsh_prefix 8dc47b9375135bcc
+Let \(a,k,N\in\mathbb N\) with \(k\le 2^a\) and \(k\le N\). Let \(u,v:\mathbb N\to\mathbb R\) satisfy \(\texttt{IsSign}(u(i))\) and \(\texttt{IsSign}(v(i))\) for every \(i\). Write
+\[
+W=\texttt{signScale}(\texttt{sylvester}(a),u,v).
+\]
+For every \(X:\texttt{Mat}\), suppose \(|X(i,j)|\le1\) for all \(i,j<N\), \(X(i,j)=W(i,j)\) for all \(i,j<k\), and \(\texttt{RestrictedColumn}(X,W,k,2^a,j)\) for every \(k\le j<N\).
+
+Then \(\texttt{PrefixCP}(X,k,N)\).
+
+%% sign_encoding 5b62a130999855a3
+For all sufficiently large \(n\in\mathbb N\) and every \(A:\texttt{Mat}\), suppose \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{psi}(A,n)\le n\).
+
+Write \(m=\texttt{signOrder}(n)\). There exists \(T:\texttt{Mat}\) with \(\texttt{CP}(T,m)\) and \(\texttt{SignMatrix}(T,m)\) such that
+\[
+\texttt{growth}(A,n)\le\texttt{growth}(T,m),
+\qquad \texttt{psi}(T,m)\le m^2.
+\]
+
+%% rounding 9f7fb1dc067d7bef
+For all sufficiently large \(n\in\mathbb N\) and every \(A:\texttt{Mat}\) with \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{psi}(A,n)\le n\), there exists \(C:\texttt{Mat}\) with \(\texttt{CP}(C,n)\), \(\texttt{OnGrid}(\texttt{bits}(n),C(i,j))\) for every \(i,j<n\), and \(C(0,0)=1\).
+
+For every \(k<n\),
+\[
+\begin{aligned}
+\tfrac12|\texttt{pivot}(A,k)|&\le|\texttt{pivot}(C,k)|,\\
+\|\texttt{leading}(C,k)^{-1}\|&\le4\|\texttt{leading}(A,k)^{-1}\|.
+\end{aligned}
+\]
+Also \(\texttt{growth}(A,n)/2\le\texttt{growth}(C,n)\) and \(\texttt{psi}(C,n)\le8\,\texttt{psi}(A,n)\le8n\).
+
+%% binary 3e2f95e785140821
+Let \(C:\texttt{Mat}\), \(n,l\in\mathbb N\) and \(d:\texttt{Expansion}(C,n,l)\). Assume \(n>0\), \(l>0\), \(\texttt{CP}(C,n)\) and \(C(0,0)=1\).
+
+Set \(D=\texttt{Expansion.binaryMatrix}(d)\) and \(r=3\,l\,n\). Then \(\texttt{Binary}(D(i,j))\) for every \(i,j\in\mathbb N\), \(\texttt{CP}(D,r+n)\), and \(\texttt{tail}(D,r,i,j)=C(i,j)\) for every \(i,j<n\). Moreover,
+\[
+\texttt{psi}(D,r+n)\le13nl\,\texttt{psi}(C,n).
+\]
+
+%% real_sources b2156f380b119540
+For all sufficiently large \(n_0\in\mathbb N\), if \(n_0=2^a\) for some \(a\in\mathbb N\), then there exists \(A:\mathbb N\to\texttt{Mat}\) with \(\texttt{Tower}(n_0,A)\) satisfying both conditions below.
+
+For every \(i\in\mathbb N\), put \(n=\texttt{sourceOrder}(n_0,i)\). Then \(\texttt{CP}(A(i),n)\), \(|A(i)(0,0)|=1\), \(\texttt{psi}(A(i),n)\le n\), and \(n=2^b\) for some \(b\in\mathbb N\).
+
+For all sufficiently large \(i\), with \(n=\texttt{sourceOrder}(n_0,i)\),
+\[
+n^{\frac{1}{16}\log_2 n-7\log(\log n)}
+\le\texttt{growth}(A(i),n).
+\]
+
+%% Mat 062bcdb74e0acaee
+A \(\texttt{Mat}\) is a function \(\mathbb N\to\mathbb N\to\mathbb R\).
+
+%% CP b14c384185e416e5
+For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), \(\texttt{CP}(A,n)\) holds if and only if for every \(k<n\), \(\texttt{pivot}(A,k)\ne0\) and, for every \(k\le i<n\) and \(k\le j<n\),
+\[
+|\texttt{stage}(A,k,i,j)|\le|\texttt{pivot}(A,k)|.
+\]
+
+%% PrefixCP 272fcb0cfe86b557
+For \(A:\texttt{Mat}\) and \(k,n\in\mathbb N\), \(\texttt{PrefixCP}(A,k,n)\) holds if and only if for every \(t<k\), \(\texttt{pivot}(A,t)\ne0\) and, for every \(t\le i<n\) and \(t\le j<n\),
+\[
+|\texttt{stage}(A,t,i,j)|\le|\texttt{pivot}(A,t)|.
+\]
+
+%% Planted 7f3b68b145f43b40
+For \(H,T:\texttt{Mat}\), \(N,d,m\in\mathbb N\) and \(s\in\mathbb R\), \(\texttt{Planted}(H,T,N,d,m,s)\) means that all four conditions hold.
+
+\(d+m\le N\).
+
+For all \(i,j<m\), \(\texttt{tail}(H,d,i,j)=sT(i,j)\).
+
+For every \(k<m\), \(\texttt{pivot}(H,d+k)=s\,\texttt{pivot}(T,k)\).
+
+\(s\,\texttt{growth}(T,m)\le\texttt{growth}(H,N)\).
+
+%% ColumnCondition f4f9935eefd9a032
+For \(S,T:\texttt{Mat}\), \(m,N\in\mathbb N\) and \(s,M\in\mathbb R\), \(\texttt{ColumnCondition}(S,T,m,N,s,M)\) means that for each \(j<N\), either \(|S(i,j)|\le M\) for all \(i<m\), or there exists \(\xi:\texttt{Fin}(m)\to\mathbb R\) such that
+\[
+\sum_{a:\texttt{Fin}(m)}|\xi(a)|\le s
+\quad\text{and}\quad
+S(i,j)=\sum_{a:\texttt{Fin}(m)}\xi(a)T(i,a)
+\]
+for every \(i<m\).
+
+%% psi 9372be4d10fa0759
+For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), if \(n>0\), define
+\[
+\texttt{psi}(A,n)=\max_{0\le k<n}
+\frac{1+\|\texttt{leading}(A,k)^{-1}\|}{|\texttt{pivot}(A,k)|}.
+\]
+If \(n=0\), the value is \(0\). Lean defines division by zero to give zero.
+
+%% chi adf9a2dd69923ae6
+For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), if \(n>0\), define
+\[
+\texttt{chi}(A,n)=\max_{0\le k<n}
+\frac{\|\texttt{interpolation}(A,n,k)\|}{|\texttt{pivot}(A,k)|}.
+\]
+If \(n=0\), the value is \(0\). Lean defines division by zero to give zero.
+
+%% gammaHad d677b75958715d1d
+For \(n\in\mathbb N\), \(\texttt{gammaHad}(n)\) is the maximum of \(\texttt{growthSet}(n)\).
+
+%% growthSet fe7221b6ee7ac59e
+For \(n\in\mathbb N\), \(\texttt{growthSet}(n)\) consists of \(0\) and all values \(\texttt{growth}(\texttt{ofSigns}(b),n)\) for \(b:\texttt{Fin}(n)\to\texttt{Fin}(n)\to\texttt{Bool}\) satisfying both \(\texttt{CP}(\texttt{ofSigns}(b),n)\) and \(\texttt{Had}(\texttt{ofSigns}(b),n)\).
+
+%% HadamardOrder 69e74abe849b5a44
+For \(h\in\mathbb N\), \(\texttt{HadamardOrder}(h)\) holds if and only if \(h>0\) and there exists \(K:\texttt{Mat}\) such that \(\texttt{Had}(K,h)\).
+
+%% Had b0deb6590ccf6cbf
+For \(A:\texttt{Mat}\) and \(n\in\mathbb N\), \(\texttt{Had}(A,n)\) is \(\texttt{IsHadamard}\) applied to the function \(i,j\mapsto A(i,j)\) on \(\texttt{Fin}(n)\times\texttt{Fin}(n)\).
+
+%% IsHadamard 59cbc7b915a32ca6
+Let \(\iota\) be a type with \(\texttt{Fintype}\) and \(\texttt{DecidableEq}\), and let \(A:\iota\to\iota\to\mathbb R\). Then \(\texttt{IsHadamard}(A)\) means that for every \(i,j:\iota\), \(\texttt{IsSign}(A(i,j))\) and
+\[
+\sum_{k:\iota} A(i,k) A(j,k) =
+\begin{cases}\texttt{Fintype.card}(\iota)&\text{if }i=j,\\0&\text{otherwise}.\end{cases}
+\]
+
+%% SU.choose_amplifier eff8ea68963de84f
+For every \(n\in\mathbb N\) with \(\texttt{SU.Parameters}(n)\) and every \(A:\texttt{Mat}\) satisfying \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{alpha}(n)/4\le\|\texttt{leading}(A,n)\|\), there exist \(W,Q:\texttt{Mat}\) such that \(\texttt{AmplifierData}(A,W,Q,n)\).
+
+%% ShahUrschel f1834150843f5212
+For all sufficiently large \(n\in\mathbb N\), for every \(A:\texttt{Mat}\) with \(\texttt{CP}(A,n)\), \(|A(0,0)|=1\) and \(\texttt{alpha}(n)/4\le\|\texttt{leading}(A,n)\|\), there exist \(W,Q:\texttt{Mat}\) such that \(\texttt{AmplifierData}(A,W,Q,n)\).
+
+%% walsh_hadamard c14a8c94337f1877
+For every \(n\in\mathbb N\), \(\texttt{IsHadamard}(\texttt{walsh})\) holds with the implicit parameter of \(\texttt{walsh}\) set to \(n\).
+
+%% chains 7eea344187d2f2e8
+For \(l,i,j\in\mathbb N\), set \(a=\texttt{Nat.div}(i,3)\), \(b=\texttt{Nat.div}(j,3)\), \(u=i\bmod 3\) and \(v=j\bmod 3\).
+
+If \(a=b\), then \(\texttt{chains}(l,i,j)=\texttt{halfGadget}(0,0,0,u,v)\).
+
+If \(b<a\), \(\texttt{Nat.div}(a,l)=\texttt{Nat.div}(b,l)\) and \(u=v=2\), then \(\texttt{chains}(l,i,j)=1\).
+
+In all other cases, \(\texttt{chains}(l,i,j)=0\).
+
+%% amplifier 703fa3216ff389fb
+For \(A,W,Q:\texttt{Mat}\) and \(n,i,j\in\mathbb N\), put \(u=i\bmod n\), \(v=j\bmod n\) and
+\[
+p=(\texttt{Nat.div}(i,n),\texttt{Nat.div}(j,n)).
+\]
+Define \(\texttt{amplifier}(A,W,Q,n,i,j)\) as follows.
+
+If \(p=(0,0)\) or \(p=(1,1)\), the value is \(1\) when \(u=v\) and \(0\) otherwise.
+
+For the remaining pairs the value is
+\[
+\begin{cases}
+\texttt{alpha}(n)\,Q(v,u)&p=(0,2),\\
+\frac{\texttt{gammaScale}(n)}{\|\texttt{leading}(A,n)\|}\,A(u,v)&p=(0,3),\\
+\texttt{beta}(n)\,\texttt{productAt}(n,W,\texttt{tr}(Q),u,v)&p=(1,2),\\
+\texttt{alpha}(n)\,\texttt{productAt}(n,W,Q,u,v)&p=(2,0),\\
+\texttt{beta}(n)\,W(v,u)&p=(3,1),\\
+0&\text{otherwise}.
+\end{cases}
+\]
+
+%% Expansion.panel 13513f66b29d2ce7
+For \(C:\texttt{Mat}\), \(n,l\in\mathbb N\), \(d:\texttt{Expansion}(C,n,l)\) and \(t,i,j\in\mathbb N\), put \(r=3\,l\,n\). Define \(\texttt{Expansion.panel}(d,t,i,j)\) by the following cases.
+
+If \(i<r\) and \(j<r\), use \(\texttt{chains}(l,i,j)\).
+
+If \(i<r\) and \(j\ge r\), use \(\texttt{chainRight}(l,t,i,j-r)\).
+
+If \(i\ge r\) and \(j<r\), use \(\texttt{chainLeft}(d.E,l,i-r,j)\).
+
+If \(i\ge r\) and \(j\ge r\), use \(\texttt{digitPrefix}(d.E,\texttt{taken}(l,t,j-r),i-r,j-r)\).
+
+%% Transfer.sigma 56cad8c1c3c53600
+Let \(m,r,h\in\mathbb N\), \(T:\texttt{Mat}\), \(j_0:\texttt{Fin}(m)\), \(\texttt{row},\texttt{col}:\texttt{Fin}(m)\hookrightarrow\texttt{Fin}(r)\), \(z:\texttt{Transfer.Axis}(h,r)\) and \(x:\texttt{Fin}(r)\).
+
+Set \(u=\texttt{Transfer.labelLookup}(\texttt{row},x)\) and \(v=\texttt{Transfer.labelLookup}(\texttt{col},z.2)\). Define \(\texttt{Transfer.sigma}(T,j_0,\texttt{row},\texttt{col},z,x)\) as follows.
+
+If \(u=\texttt{some}(i)\) and \(v=\texttt{some}(j)\), use \(T(i,j)\).
+
+If \(u=\texttt{some}(i)\) and \(v=\texttt{none}\), use \(\texttt{Transfer.alt}(z.1)\,T(i,j_0)\).
+
+If \(u=\texttt{none}\), use \(\texttt{Transfer.alt}(z.1)\).
+
+%% enlarged 37296bdacb705fc5
+Let \(D:\texttt{Mat}\) and \(r,i,j\in\mathbb N\). Define \(\texttt{enlarged}(D,r,i,j)\) by the following cases.
+
+If \(i,j<2r\), the value is \(1\) when \(i=j\) and \(0\) otherwise.
+
+If \(i<2r\le j\), the value is \(1\) when \(i<r\) and \(i=j-2r\), and \(0\) otherwise.
+
+If \(j<2r\le i\), the value is \(1\) when \(r+(i-2r)=j\) and \(0\) otherwise.
+
+If \(i,j\ge2r\), the value is \(D(i-2r,j-2r)\).
+
+%% ofSigns 57e06fba03169441
+For \(n,i,j\in\mathbb N\) and \(b:\texttt{Fin}(n)\to\texttt{Fin}(n)\to\texttt{Bool}\), define \(\texttt{ofSigns}(b,i,j)\) to be \(0\) if \(i\ge n\) or \(j\ge n\).
+
+For \(i,j<n\), its value is \(1\) if \(b(i,j)=\texttt{true}\) and \(-1\) otherwise.
+
+%% Transfer.orderedMatrix 2a51d7ff46c4c792
+Let \(X\) be a type, \(N,i,j\in\mathbb N\), \(A:X\to X\to\mathbb R\) and \(r,c:\texttt{Fin}(N)\simeq X\). Define \(\texttt{Transfer.orderedMatrix}(A,r,c,i,j)\) to be \(A(r(i),c(j))\) if \(i,j<N\), and \(0\) otherwise.
+
+%% SU.projected_distance ae95359f67618f8d
+Let \(n\in\mathbb N\), \(I,J,T:\texttt{SU.Indices}(n)\), \(j:\texttt{Fin}(n)\), \(\delta\in\mathbb R\) and \(U,V:\texttt{SU.O}(n)\). Suppose \(V\in\texttt{SU.separated}(I,J,\texttt{insert}(j,T),\delta)\) and, for every \(i\notin(J\cup T)^{\mathrm c}\), \(\texttt{SU.act}(V)(\texttt{SU.axis}(i))=\texttt{SU.act}(U)(\texttt{SU.axis}(i))\).
+
+For any \(y:\texttt{SU.Vec}(n)\) with \(\texttt{SU.act}(V)(\texttt{SU.axis}(j))=\texttt{SU.act}(U)(y)\), put \(P=\texttt{SU.perp}(\texttt{SU.cut}(I,J,U))\cdot\texttt{SU.rows}(I,U)\). Then \(\delta\le\|\texttt{Matrix.toEuclideanLin}(P)(y)\|^2\).
+
+%% Chain.previous_norm f32ec2825ac27186
+For all \(l,k,r\in\mathbb N\) with \(3r\le k\) and all \(z:\mathbb N\to\mathbb R\), let \(u=\texttt{Chain.applyChain}(l,k,z)\). Then
+\[
+\sqrt{\sum_{a<r}\texttt{Chain.previous}(l,z,a)^2}
+\le 2\sqrt{\tfrac34}\sqrt{\sum_{a<r}\texttt{Chain.energy}(u,a)}.
+\]
+
+%% SU.sum_norm_sq d50b998f6016c849
+For every \(n\in\mathbb N\), write \(I=\texttt{Fin}(n)\oplus\texttt{Fin}(n)\) and \(e=\texttt{EuclideanSpace.equiv}(I,\mathbb R)\). For all \(x:I\to\mathbb R\),
+\[
+\begin{aligned}
+\|e.\texttt{symm}(x)\|^2
+&=\|\texttt{SU.vec}(x\circ\texttt{Sum.inl})\|^2\\
+&\quad+\|\texttt{SU.vec}(x\circ\texttt{Sum.inr})\|^2.
+\end{aligned}
+\]
+
+%% IsSign abfa3683a635ab33
+A real number is a sign if it equals \(1\) or \(-1\).
+
+%% SignMatrix 9d08c9face67af09
+For every \(0\le i,j<n\), the entry \(T(i,j)\) is \(1\) or \(-1\).
+
+%% leading ab2cc9050d47555a
+Restrict \(A\) to the first \(k\) rows and columns. Both indices of the resulting square matrix range over \(\texttt{Fin}(k)\).
+
+%% update 51c862aafc85fbf0
+For all natural indices \(i,j\), the entry of \(\texttt{update}(A,k)\) is
+\[
+ A(i,j)-\frac{A(i,k)A(k,j)}{A(k,k)}.
+\]
+Lean takes the fraction to be zero if \(A(k,k)=0\).
+
+%% stage a553044109f88a9c
+Start at \(\texttt{stage}(A,0)=A\). For each \(k\ge0\), form stage \(k+1\) by applying \(\texttt{update}\) at index \(k\) to stage \(k\).
+
+%% pivot 2b8537ea173cdc83
+The signed pivot at zero-based index \(k\) is the diagonal entry \(\texttt{stage}(A,k,k,k)\). Its absolute value is the paper's \(p_{k+1}(A)\).
+
+%% tail aaec59a7368c255c
+The entry at \(i,j\) of \(\texttt{tail}(H,d)\) equals the entry at \(d+i,d+j\) of \(\texttt{stage}(H,d)\). Both indices start at zero.
+
+%% peak a76428d38e3cdc48
+Start with zero. For each \(k=0,\ldots,n-1\), take the larger of the running value and \(|\texttt{pivot}(A,k)|\). The result is \(\texttt{peak}(A,n)\).
+
+%% growth c3d2f6bc8e6b1df7
+Divide \(\texttt{peak}(A,n)\) by \(|A(0,0)|\), taking the quotient to be zero if the denominator vanishes. For a completely pivoted matrix of positive order, \(\texttt{Paper.g\_eq}\) identifies this with the paper's growth factor.
+
+%% Eligible c051c24eb8888123
+There exist natural numbers \(h,d\) such that \(\texttt{HadamardOrder}(h)\), \(N=h2^d\) and \(h\le 2^d\).
+
+%% Binary f8fb0848ac63efc5
+The real number \(x\) is either zero or one.
+
+%% Expansion 6cc1b5dad63a42a9
+An expansion supplies matrices \(E_a\) for every natural number \(a\). Every entry at every natural pair of indices is binary. Put
+\[
+ B=E_0-\sum_{a=1}^{\ell}2^{-a}E_a.
+\]
+For \(0\le i,j<n\), we require \(E_0(i,j)=\lceil C(i,j)\rceil\) and \(B(i,j)=C(i,j)\). For all natural indices \(i,j\), including those outside this block, \(B(i,j)>-1\).
+
+%% Expansion.binaryMatrix 135da6c23fb008b5
+For the expansion \(d\), use the initial panel \(\texttt{Expansion.panel}(d,0)\).
+
+%% RestrictedColumn d1ffcdf8fccf711a
+There is an index \(0\le b<n\) and a single scalar \(c\in\{0,1,-1\}\) such that \(X(i,j)=cW(i,b)\) for every \(0\le i<k\).
+
+%% signScale d02bad8f4a949e30
+For all natural indices \(i,j\), the entry of \(\texttt{signScale}(A,u,v)\) is \(u(i)A(i,j)v(j)\). The definition allows arbitrary real multipliers.
+
+%% sylvester f159f6b2a3be7837
+For every \(i,j\in\mathbb N\), evaluate \(\texttt{walsh}\) on the pair \(\texttt{label}(a,i)\) and \(\texttt{label}(a,j)\).
+
+%% bits ffaca97ea8aa1fba
+Take the natural-number ceiling of \((\log n/\log 2)^2\), with Lean's convention \(\log 0=0\).
+
+%% OnGrid a7a8f2e46cfe9589
+We require \(-1<x\le1\) and \(x=z/2^\ell\) for some integer \(z\).
+
+%% signOrder 0762949b1ea30c81
+The order used for the sign matrix is \(3(3\,\texttt{bits}(n)+1)n+1\).
+
+%% sourceOrder 5ab1d5663a14d00c
+Starting with order \(n_0\), the order at step \(i\) is \(4^i n_0\).
+
+%% SourceScales a7e0f17730eecc4d
+The natural number \(n\) is positive and satisfies \(e\le\log n\) and \(2\le\log n\). Writing \(\alpha=\texttt{alpha}\) and \(\beta=\texttt{beta}\), we require all the inequalities
+\[
+\begin{aligned}
+1&\le\alpha(n), & 2\alpha(n)&\le n,\\
+3\alpha(n)&\le n, &100&\le\alpha(n),\\
+2\beta(n)&\le\alpha(n), &1&\le\beta(n),\\
+\alpha(n)&\le\alpha(4n), &\alpha(4n)&\le4\alpha(n).
+\end{aligned}
+\]
+
+%% SU.Parameters ded117846762b799
+All the conditions of \(\texttt{SourceScales}(n)\) hold, and \(n\ge2\) and \(\log n\ge100000\).
+
+%% LargeSource f6d4cab78b417174
+We require \(\texttt{SU.Parameters}(n)\), \(n/\texttt{alpha}(n)\le n\) and \(\texttt{psiLoss}(n)\le n\). In addition, for every real \(a\) between \(\texttt{alpha}(n)/4\) and \(3\,\texttt{alpha}(n)\), endpoints included, we require
+\[
+n/\texttt{amplifierScale}(n,a)\le n.
+\]
+
+%% SourceState 9ff3bfe4c9d80ff1
+The matrix \(A\) satisfies \(\texttt{CP}(A,n)\) and \(|A(0,0)|=1\). The spectral norm of its leading block of order \(n\) lies between \(\texttt{alpha}(n)/4\) and \(3\,\texttt{alpha}(n)\), inclusive. Also \(\texttt{psi}(A,n)\le n\) and \(\texttt{chi}(A,n)\le n(\log n)^3\).
+
+%% Tower d1afc2bb45d3b50d
+Write \(n_i=\texttt{sourceOrder}(n_0,i)\). At each \(i\ge0\) we require \(\texttt{LargeSource}(n_i)\) and \(\texttt{SourceState}(A_i,n_i)\).
+
+For some \(0<t<1\), \(A_0=\texttt{seed}(t)\) and its leading block of order \(n_0\) has spectral norm \(\texttt{alpha}(n_0)\). For each \(i\ge0\) there are matrices \(W,Q\) satisfying \(\texttt{AmplifierData}(\texttt{tr}(A_i),W,Q,n_i)\) such that
+\[
+A_{i+1}=\texttt{amplifier}(\texttt{tr}(A_i),W,Q,n_i).
+\]
